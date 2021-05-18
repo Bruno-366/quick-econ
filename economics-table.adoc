@@ -5,7 +5,7 @@
 === <<short-run-production-costs,Short-run production costs>>
 === <<game-theory-of-cartels,Game theory of cartels>>
 
-[%header]
+[%header,cols="1,4,3,5"]
 |===
 |Acronym|Concept|Equation|Notes
 ||Opportunity costs||"can also be calculated by dividing the cost of what is gained by the cost of what is given up, eg:
