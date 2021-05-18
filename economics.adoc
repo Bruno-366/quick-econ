@@ -20,10 +20,7 @@ week XX to XX:
 
 == What
 
-[%header]
-|===
 include::economics.dsv[]
-|===
 
 == Graphs
 
