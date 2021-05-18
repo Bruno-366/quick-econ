@@ -54,6 +54,6 @@ source: https://upload.wikimedia.org/wikipedia/commons/e/e6/Economies-of-Scale.j
 
 === Marginal Revenue Product of Labor Curve
 
-image: https://images.squarespace-cdn.com/content/v1/55b690f2e4b076db679cd340/1521461986564-4OMLBXXLVWUSBB279H2Y/ke17ZwdGBToddI8pDm48kCpQsdXkUWH0mkm58kknW_h7gQa3H78H3Y0txjaiv_0fDoOvxcdMmMKkDsyUqMSsMWxHk725yiiHCCLfrh8O1z5QPOohDIaIeljMHgDF5CVlOqpeNLcJ80NK65_fV7S1UYDXCBIDsKbGBOmzbEKuPeyOk3qkptmfVwuzxwNlVaDnZ1zupkJLE0_to5EqUigerg/labour+demand+mrp+marginal+revenue+product+labour+economics+a+level+revision+exams+aqa+edexcel+ocr?format=750w[]
+image:https://images.squarespace-cdn.com/content/v1/55b690f2e4b076db679cd340/1521461986564-4OMLBXXLVWUSBB279H2Y/ke17ZwdGBToddI8pDm48kCpQsdXkUWH0mkm58kknW_h7gQa3H78H3Y0txjaiv_0fDoOvxcdMmMKkDsyUqMSsMWxHk725yiiHCCLfrh8O1z5QPOohDIaIeljMHgDF5CVlOqpeNLcJ80NK65_fV7S1UYDXCBIDsKbGBOmzbEKuPeyOk3qkptmfVwuzxwNlVaDnZ1zupkJLE0_to5EqUigerg/labour+demand+mrp+marginal+revenue+product+labour+economics+a+level+revision+exams+aqa+edexcel+ocr?format=750w[]
 
 source: https://www.mrbanks.co.uk/labour-demand
