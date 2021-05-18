@@ -1,9 +1,9 @@
-== <<price-elasticity,Price Elasticity>>
-== <<government-intervention,Government intervention>>
-== <<international-trade,International trade>>
-== <<product-function,The Product Function>>
-== <<short-run-production-costs,Short-run production costs>>
-== <<game-theory-of-cartels,Game theory of cartels>>
+=== <<price-elasticity,Price Elasticity>>
+=== <<government-intervention,Government intervention>>
+=== <<international-trade,International trade>>
+=== <<product-function,The Product Function>>
+=== <<short-run-production-costs,Short-run production costs>>
+=== <<game-theory-of-cartels,Game theory of cartels>>
 
 [%header]
 |===
