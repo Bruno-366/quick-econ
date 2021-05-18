@@ -3,6 +3,9 @@
 === <<international-trade,International trade>>
 === <<product-function,The Product Function>>
 === <<short-run-production-costs,Short-run production costs>>
+=== <<long-run-production-costs,Long-run production costs>>
+=== <<types-of-profit,Types of profit>>
+=== <<long-run-and-short-run-decisions,Long-run and Short-run decisions>>
 === <<game-theory-of-cartels,Game theory of cartels>>
 
 [%header,cols="1,4,3,5"]
@@ -65,7 +68,7 @@ Willing to produce as long as P > AVC"
 Profit = (MR - ATC) * Q"
 |MC|Marginal Cost|MC = TC Output|"think “average” as well
 Produce until MC = MR"
-4+h|Long-run production costs [[long-run-production-costs]]
+4+h|[[long-run-production-costs]]Long-run production costs
 |SR ATC|Short-Run ATC||
 |LR ATC|Long-Run ATC||
 ||Economies of Scale||
@@ -73,12 +76,12 @@ Produce until MC = MR"
 |MES|Minimum Efficient Scale|MES = MCATC=1|where Long-Run ATC are minimized
 ||Fragmented Market||high number of firms having a low proportion of the total production
 ||Concentrated Market||low number of firms having a high proportion of the total production
-4+h|Types of profit
+4+h|[[types-of-profit]]Types of profit
 ||Economic profit||Also implicit costs (ie opportunity costs)
 ||Accounting profit||Only explicit costs
 ||Normal economic profit||"Economic Profit is zero
 Total Revenue + Implicit Costs + Explicit Costs = 0"
-4+h|Long-run and Short-run decisions
+4+h|[[long-run-and-short-run-decisions]]Long-run and Short-run decisions
 ||The shutdown rule||Short-Run: when P < AVC
 ||Exit Industry||Long-Run: when P < ATC, ie economics losses are being made
 ||Enter Industry||Long-Run: when P > ATC, ie economic profits are being made
