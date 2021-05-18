@@ -1,7 +1,11 @@
 == <<price-elasticity,Price Elasticity>>
 == <<government-intervention,Government intervention>>
+== <<international-trade,International trade>>
+== <<product-function,The Product Function>>
+== <<short-run-production-costs,Short-run production costs>>
 == <<game-theory-of-cartels,Game theory of cartels>>
 
+[%header]
 |===
 |Acronym|Concept|Equation|Notes
 ||Opportunity costs||"can also be calculated by dividing the cost of what is gained by the cost of what is given up, eg:
@@ -53,7 +57,7 @@ if MP < AP then one more unit of input will decrease AP"
 ||Increasing returns|MPL2 > MPL1|probably due to economies of scale
 ||Diminishing returns|MPL2 < MPL1|
 ||Total Product||is maximized at MP = 0
-4+h|Short-run production costs [[short-run-production-costs]]
+4+h|[[short-run-production-costs]]Short-run production costs
 |AFC|Average Fixed Cost|AFC = FCOutput|AFC↓ Always on the short-run
 |AVC|Average Variable Cost|AVC = VCOutput|"AVC↓ when MC = AVC (they intersect), then AVC↑
 Willing to produce as long as P > AVC"
