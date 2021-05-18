@@ -8,14 +8,14 @@
 == When
 week XX to XX:
 
-1. Factor Markets 4x/4
-2. Market Failure and the role of government 5x/5
-3. --- Rest
-4. National income and price determination 9x
-5. Financial sector 7x
-6. --- Rest
-7. Long-run consequences of stabilization policies 7x
-8. Open Economy 6x
+. Factor Markets 4x/4
+. Market Failure and the role of government 5x/5
+. --- Rest
+. National income and price determination 9x
+. Financial sector 7x
+. --- Rest
+. Long-run consequences of stabilization policies 7x
+. Open Economy 6x
 
 == What
 
@@ -26,25 +26,28 @@ include::economics.csv[]
 
 == Graphs
 
-Production Possibilities Frontier
+=== Production Possibilities Frontier
 
 source: https://www.tutor2u.net/economics/reference/production-possibility-frontier
 
-Consumer & Producer surplus
+=== Consumer & Producer surplus
 
 source: https://www.economicshelp.org/blog/glossary/consumer-surplus/
 
-Surplus and Shortage
+=== Surplus and Shortage
 
-Elastic, Unit Elastic and Inelastic
+=== Elastic, Unit Elastic and Inelastic
 
-Diseconomies of Scale
+=== Diseconomies of Scale
 
+image:https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Minimum-efficient-scale.png/800px-Minimum-efficient-scale.png[]
 source: https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Minimum-efficient-scale.png/800px-Minimum-efficient-scale.png 
-MES
 
+=== MES
+
+image:https://upload.wikimedia.org/wikipedia/commons/e/e6/Economies-of-Scale.jpg[]
 source: https://upload.wikimedia.org/wikipedia/commons/e/e6/Economies-of-Scale.jpg 
 
-Marginal Revenue Product of Labor Curve
+=== Marginal Revenue Product of Labor Curve
 
 source: https://www.mrbanks.co.uk/labour-demand
