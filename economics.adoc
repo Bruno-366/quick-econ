@@ -20,7 +20,7 @@ week XX to XX:
 
 == What
 
-include::economics.dsv[]
+include::economics-table.adoc[]
 
 == Graphs
 
