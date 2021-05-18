@@ -1,4 +1,5 @@
 = Microeconomics
+:toc: left
 
 == Why
 
