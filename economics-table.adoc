@@ -1,3 +1,5 @@
+:sectnums:
+
 === <<price-elasticity,Price Elasticity>>
 === <<government-intervention,Government intervention>>
 === <<international-trade,International trade>>
@@ -7,6 +9,8 @@
 === <<types-of-profit,Types of profit>>
 === <<long-run-and-short-run-decisions,Long-run and Short-run decisions>>
 === <<game-theory-of-cartels,Game theory of cartels>>
+
+:sectnums!:
 
 [%header,cols="1,4,3,5"]
 |===
