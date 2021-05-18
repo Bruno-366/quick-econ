@@ -24,36 +24,16 @@ week XX to XX:
 include::economics.csv[]
 |===
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+== Graphs
 
 Production Possibilities Frontier
 
 source: https://www.tutor2u.net/economics/reference/production-possibility-frontier
 
-
 Consumer & Producer surplus
 
 source: https://www.economicshelp.org/blog/glossary/consumer-surplus/
+
 Surplus and Shortage
 
 Elastic, Unit Elastic and Inelastic
