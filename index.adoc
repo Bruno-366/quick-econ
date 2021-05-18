@@ -1,0 +1,5 @@
+= Welcome!
+
+.Topics
+
+* xref:economics.adoc[]
