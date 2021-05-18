@@ -19,9 +19,10 @@ week XX to XX:
 
 == What
 
-,===
+[%header,format=csv]
+|===
 include::economics.csv[]
-,===
+|===
 
 == Graphs
 
