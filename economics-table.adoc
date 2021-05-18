@@ -145,11 +145,11 @@ Mostly likely reached through coordination"
 |MRPL|"Marginal Revenue Product
 (of Labor)"|MRPL=P MPL|"Additional revenue a firm gets by using one more unit of labor
 additional revenue = price x additional output by using more labor"
-|Q Labor demanded by a firm|MRPL=MFCL=W|Compare to P = MR = MC
-|Changes in factor demand and supply|||
-|Labor Supply curve||Individuals maximizing benefit between labor and leisure
-|Labor Demand curve||Horizontal sum of all the firms’ demand for labor (MRPL )
-|Changes in factor demand||"↑ Demand for complement product
+||Q Labor demanded by a firm|MRPL=MFCL=W|Compare to P = MR = MC
+4+h|Changes in factor demand and supply
+||Labor Supply curve||Individuals maximizing benefit between labor and leisure
+||Labor Demand curve||Horizontal sum of all the firms’ demand for labor (MRPL )
+||Changes in factor demand||"↑ Demand for complement product
 → ↑ Demand for product
 → ↑ Firm’s Marginal Revenue
 → ↑ Firm’s Marginal Revenue Product
@@ -157,12 +157,12 @@ additional revenue = price x additional output by using more labor"
 → ↑Q* & ↑P* of Labor Market
 → ↑ Firm’s Marginal Factor Cost
 → ↑ Firm’s QD of Labor"
-|Changes in factor supply||"↑ immigration (into country) = ↑ supply of labor
+||Changes in factor supply||"↑ immigration (into country) = ↑ supply of labor
 ↑ migration (out of country) = ↓ supply of labor"
-Profit-maximization in perfectly competitive factor markets|||
-|"Minimize costs
+4+h|Profit-maximization in perfectly competitive factor markets
+||"Minimize costs
 & Maximize profits"|MRPLPL = MRPKPK|A firm minimizes factor costs when the marginal product per dollar spent of the factors of production is equal.
-Monopsony market for labor|||
+4+h|Monopsony market for labor
 ||Quantity of Labor in a monopsony|MRPL=MFCL>W|Less than in a competitive labor market, since MFC is greater than W
 ||Price of Labor in a monopsony||Price on supply curve, where Quantity ...see image
 ||Minimum wage in a Monopsony||The firm could end up hiring more people, since there is a large supply at that minimum wage. Before the firm had to raise the salary of everyone, which made MFC increase twice as fast as the supply curve.
@@ -184,7 +184,7 @@ Ps* - Pp*"|Subsidize the buyers, so that their benefit increases and matches the
 ||Negative externality & Deadweight Loss|"A per unit Tax of:
 Ps*-Pp*"|"Tax the producers, so that their cost increases and matches
 the MSC"
-Public and Private Goods|||
+4+h|Public and Private Goods
 ||Rival good||A person using it impairs another from also using it. Think scarce
 ||Excludable good||Accessibility can be restricted (exclusivity). Think ownership.
 ||Common resource/good||"Rival good: Yes | Excludable good: No | Tragedy of the commons"
