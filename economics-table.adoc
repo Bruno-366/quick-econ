@@ -191,7 +191,7 @@ the MSC"
 ||Public good||"Rival good: No \| Excludable good: No \| Free rider problem"
 ||Private good||"Rival good: Yes \| Excludable good: Yes"
 ||Artificially scarce||"Rival good: No \| Excludable good: Yes"
-Inequality|||
+4+h|Inequality|||
 ||Lorenz curve||"x-axis: % of population
 y-axis: % of income"
 ||Gini coefficient||"From 0.00 to 1.00
