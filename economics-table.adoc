@@ -187,10 +187,10 @@ the MSC"
 4+h|Public and Private Goods
 ||Rival good||A person using it impairs another from also using it. Think scarce
 ||Excludable good||Accessibility can be restricted (exclusivity). Think ownership.
-||Common resource/good||"Rival good: Yes | Excludable good: No | Tragedy of the commons"
-||Public good||"Rival good: No | Excludable good: No | Free rider problem"
-||Private good||"Rival good: Yes | Excludable good: Yes"
-||Artificially scarce||"Rival good: No | Excludable good: Yes"
+||Common resource/good||"Rival good: Yes \| Excludable good: No \| Tragedy of the commons"
+||Public good||"Rival good: No \| Excludable good: No \| Free rider problem"
+||Private good||"Rival good: Yes \| Excludable good: Yes"
+||Artificially scarce||"Rival good: No \| Excludable good: Yes"
 Inequality|||
 ||Lorenz curve||"x-axis: % of population
 y-axis: % of income"
