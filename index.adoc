@@ -510,10 +510,48 @@ Pareto optimality:: A situation where no further Pareto improvement is possible.
 
 Cartel:: An agreement among firms to coordinate output or prices instead of competing. Each member may have an incentive to secretly expand output, which makes cartels difficult to sustain.
 
-[[game-theory-of-cartels]]
-=== Game Theory of Cartels
+[[game-theory-in-microeconomics]]
+=== Game Theory in Microeconomics
 
 Game theory studies choices where each participant's outcome depends on what others do. A cartel may raise joint profit by restricting output, but each firm can gain individually by cheating; a Nash equilibrium describes stable choices, not necessarily the best outcome for society.
+
+Each cell lists the row player's payoff first and the column player's payoff second; the numbers are illustrative utilities, not dollars.
+
+Cartel agreement:: Each firm chooses whether to maintain the quota or cheat by expanding output.
++
+[cols="2,1,1",options="header"]
+|===
+|Firm A \ Firm B |Maintain quota |Cheat
+
+|Maintain quota |5, 5 |1, 7
+|Cheat |7, 1 |2, 2
+|===
++
+Cheating is each firm's dominant strategy, so both cheat at the Nash equilibrium (2, 2), even though both would earn more by maintaining the quota (5, 5).
+
+Technology standard:: Two firms choose whether to adopt a shared technology standard or keep their existing systems. Adoption is most valuable when both firms switch.
++
+[cols="2,1,1",options="header"]
+|===
+|Firm A \ Firm B |Adopt standard |Keep existing system
+
+|Adopt standard |4, 4 |0, 3
+|Keep existing system |3, 0 |2, 2
+|===
++
+There are two Nash equilibria: both firms adopt the standard or both keep their existing systems. Adopting pays more, but requires coordination.
+
+Market entry:: Two firms decide whether to enter a new market. Entering alone is profitable, but if both enter, competition and setup costs produce losses.
++
+[cols="2,1,1",options="header"]
+|===
+|Firm A \ Firm B |Enter |Stay out
+
+|Enter |-1, -1 |4, 0
+|Stay out |0, 4 |0, 0
+|===
++
+There are two Nash equilibria: one firm enters while the other stays out. Neither firm has a dominant strategy.
 
 [[factor-markets]]
 == Labor and Factor Markets
