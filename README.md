@@ -1,9 +1,8 @@
 # quick-econ
-Cheatsheets for different economy-related subjects
+An accessible economics study guide with concepts and interactive models presented together.
 
-[Explore the interactive economics graphs](graphs.html)
+[Read the integrated concepts and interactive models](index.html)
 
-To build the locally bundled amCharts graphs, run `npm ci && npm run build`, then serve this directory with a static web server.
+The guide is authored in `index.adoc`. To build the locally bundled amCharts graphs, run `npm ci && npm run build`, then use an AsciiDoc renderer or the GitHub Pages workflow to generate the site.
 
-I postulate that due to the pareto prinicple,  
-one could learn 80% of what I learnt during my 3 years of undergraduate studies in just about 6 months.
+The graphs are simplified teaching models, not forecasts.

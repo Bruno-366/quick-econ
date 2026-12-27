@@ -1,7 +1,437 @@
-= Welcome!
+= Quick Economics: Concepts and Interactive Models
+:stem: latexmath
+:toc: left
+:toclevels: 2
+:sectnums:
 
-xref:graphs.html[Interactive economics graphs]
+++++
+<link rel="stylesheet" href="assets/graphs.css">
+<link rel="icon" href="data:,">
+<div class="guide-intro">
+<p>This guide moves from individual choices to markets, firms, factor markets, and social outcomes. Each concept is defined in plain language; equations show how economists summarize the idea. Interactive models sit beside the concepts they illustrate. They are simplified teaching models, not forecasts.</p>
+<p><strong>Suggested route:</strong> choice and scarcity → markets → elasticity → production and costs → firms and strategy → labor markets → social outcomes.</p>
+</div>
+++++
 
-.Topics
+== Choice, Scarcity, and Trade-offs
 
-* xref:economics-table.adoc[]
+Economics begins with scarcity: time, resources, and income are limited, so choosing more of one thing generally means giving up something else.
+
+Opportunity cost:: The value of the best alternative forgone when making a choice. For two goods, the opportunity cost of X can be written as stem:[\Delta Y_{\text{forgone}} / \Delta X]. If producing one more X requires giving up three Y, that extra X costs three Y.
+
+Absolute advantage:: The ability to produce more output from the same resources, or the same output with fewer resources, than another producer.
+
+Comparative advantage:: The ability to produce a good at a lower opportunity cost than another producer. Specialization and trade can benefit both sides when each specializes in goods where it has comparative advantage.
+
+Budget constraints:: The combinations of goods a consumer can afford with a fixed budget. For two goods, stem:[B = P_x Q_x + P_y Q_y], where stem:[B] is the budget, stem:[P] is price, and stem:[Q] is quantity. Time can also be treated as a limited budget.
+
+Relative price:: The price of one good measured in units of another good. For example, stem:[P_x/P_y] tells how many units of Y have the same market value as one unit of X.
+
+Marginal analysis:: Comparing the additional benefit and additional cost of a small change in an action. A decision-maker should continue an activity while its marginal benefit is at least as large as its marginal cost.
+
+Marginal benefit (MB):: The additional benefit from consuming or producing one more unit.
+
+Marginal cost (MC):: The additional cost of one more unit. In discrete data, stem:[MC = \Delta TC / \Delta Q]; for a smooth cost curve, it is the slope of total cost.
+
+Production possibilities frontier (PPF):: The maximum combinations of two goods an economy can produce with its current resources and technology. A point on the frontier is productively efficient; a point inside is feasible but leaves some resources underused; a point outside is unattainable with current resources and technology.
+
+Productive efficiency:: Producing on the PPF, so that increasing production of one good requires giving up some of another. It does not by itself tell us which mix of goods society should choose.
+
+++++
+<section class="graph-card" aria-labelledby="ppf-graph-title">
+  <h3 id="ppf-graph-title">Explore the production possibilities frontier</h3>
+  <p class="graph-description">Change the maximum output of each good and the shape of the frontier. Notice how the opportunity cost of Good A changes as production moves along the frontier.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="ppf-chart" role="img" aria-label="Production possibilities frontier with efficient, inefficient, and unattainable combinations"></div></div>
+    <div class="controls">
+      <div class="control"><label for="ppf-x">Good A maximum <output id="ppf-x-out"></output></label><input id="ppf-x" type="range" min="40" max="100" value="80"></div>
+      <div class="control"><label for="ppf-y">Good B maximum <output id="ppf-y-out"></output></label><input id="ppf-y" type="range" min="40" max="100" value="70"></div>
+      <div class="control"><label for="ppf-curvature">Opportunity-cost curvature <output id="ppf-curvature-out"></output></label><input id="ppf-curvature" type="range" min="1" max="3" step="0.1" value="1.5"></div>
+      <div class="readout" id="ppf-readout" aria-live="polite"></div>
+      <p class="parameter-guide">Each maximum moves one endpoint. Greater curvature represents opportunity cost rising more quickly as Good A production expands.</p>
+    </div>
+  </div>
+</section>
+++++
+
+[[government-intervention]]
+== Markets, Equilibrium, and Policy
+
+Demand:: The relationship between the price of a good and the quantity buyers are willing and able to purchase, holding other influences constant. A demand curve usually slopes down: buyers tend to choose less when a good becomes more expensive.
+
+Supply:: The relationship between the price of a good and the quantity sellers are willing and able to offer, holding other influences constant. A supply curve usually slopes up because higher prices make additional production worthwhile.
+
+Market equilibrium:: The price and quantity at which quantity demanded equals quantity supplied. Unless something prevents adjustment, pressure from a shortage or surplus tends to move the market toward equilibrium.
+
+Shortage:: A situation where quantity demanded exceeds quantity supplied at the current price. Buyers compete for the limited quantity, often putting upward pressure on price.
+
+Surplus (market):: A situation where quantity supplied exceeds quantity demanded at the current price. Sellers have unsold output, often putting downward pressure on price.
+
+++++
+<section class="graph-card" aria-labelledby="market-graph-title">
+  <h3 id="market-graph-title">Explore shortages and surpluses</h3>
+  <p class="graph-description">Move the market price above or below equilibrium. The distance between quantity demanded and quantity supplied is the shortage or surplus at that price.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="market-chart" role="img" aria-label="Market price line showing the quantity gap between supply and demand"></div></div>
+    <div class="controls">
+      <div class="control"><label for="market-price">Market price <output id="market-price-out"></output></label><input id="market-price" type="range" min="10" max="90" value="40"></div>
+      <div class="control"><label for="market-supply">Supply slope <output id="market-supply-out"></output></label><input id="market-supply" type="range" min="0.8" max="3.5" step="0.1" value="2"></div>
+      <div class="readout" id="market-readout" aria-live="polite"></div>
+      <p class="parameter-guide">A steeper supply curve means quantity supplied responds less to a given price change in this linear model.</p>
+    </div>
+  </div>
+</section>
+++++
+
+Consumer surplus:: The difference between what buyers are willing to pay and what they actually pay, summed across units purchased. On a standard graph, it is the area below demand and above the market price.
+
+Producer surplus:: The difference between the market price sellers receive and the minimum they would have accepted for each unit, summed across units sold. On a standard graph, it is the area above supply and below the market price.
+
+Consumer tax incidence:: The share of a tax burden that buyers bear through a higher price paid. This is not necessarily equal to the legal party responsible for sending the tax to government.
+
+Producer tax incidence:: The share of a tax burden sellers bear through a lower price received. The division of the burden depends on the relative price responsiveness (elasticities) of demand and supply.
+
+Tax revenue:: Government revenue from a tax, usually the per-unit tax multiplied by the quantity sold after the tax. A tax can also reduce trade and create deadweight loss; tax revenue is not the same thing as either consumer or producer surplus.
+
+Quota:: A legal limit on the quantity that may be produced, sold, or imported. If binding, a quota restricts quantity and can create a gap between the price buyers pay and the price sellers receive.
+
+Price ceiling:: A legal maximum price. A binding ceiling is below the no-policy equilibrium price and tends to create a shortage.
+
+Price floor:: A legal minimum price. A binding floor is above the no-policy equilibrium price and tends to create a surplus.
+
+[[international-trade]]
+=== Trade Across Borders
+
+International trade:: Voluntary exchange across countries. Trade can benefit both sides when the agreed price lies between their opportunity costs of producing the traded goods.
+
+Tariff:: A tax on imported goods. It typically raises the domestic price, reduces imports, and creates revenue for the government; it can also create losses from trades that no longer occur.
+
+Import equilibrium price:: In a trading model, the world price at which a country's import demand matches foreign export supply. At prices below the domestic no-trade equilibrium, domestic buyers may demand more than domestic sellers provide, and imports fill that gap.
+
+++++
+<section class="graph-card" aria-labelledby="surplus-graph-title">
+  <h3 id="surplus-graph-title">Explore equilibrium and market surplus</h3>
+  <p class="graph-description">The shaded areas show consumer and producer surplus in a competitive market with linear demand and supply. Change either intercept or slope to see equilibrium and the gains from trade respond.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="surplus-chart" role="img" aria-label="Supply and demand equilibrium with consumer and producer surplus shaded"></div></div>
+    <div class="controls">
+      <div class="control"><label for="cs-demand">Demand intercept <output id="cs-demand-out"></output></label><input id="cs-demand" type="range" min="60" max="120" value="100"></div>
+      <div class="control"><label for="cs-demand-slope">Demand slope <output id="cs-demand-slope-out"></output></label><input id="cs-demand-slope" type="range" min="0.6" max="2.4" step="0.1" value="1.4"></div>
+      <div class="control"><label for="cs-supply">Supply intercept <output id="cs-supply-out"></output></label><input id="cs-supply" type="range" min="5" max="45" value="20"></div>
+      <div class="control"><label for="cs-supply-slope">Supply slope <output id="cs-supply-slope-out"></output></label><input id="cs-supply-slope" type="range" min="0.4" max="1.4" step="0.1" value="0.7"></div>
+      <div class="readout" id="cs-readout" aria-live="polite"></div>
+      <p class="parameter-guide">These controls set how price varies with quantity on straight-line curves. Elasticity also depends on the price–quantity point, not just the curve's slope.</p>
+    </div>
+  </div>
+</section>
+++++
+
+[[price-elasticity]]
+== Elasticity and Total Revenue
+
+Elasticity:: A measure of how strongly one variable responds, in percentage terms, to a change in another variable. Unlike slope, elasticity is unit-free and depends on the point on the curve.
+
+Price elasticity of demand:: The percentage change in quantity demanded associated with a one-percent change in price, other things equal: stem:[E_d = \%\Delta Q_d / \%\Delta P]. It is usually negative because price and quantity demanded move in opposite directions; many textbooks discuss its absolute value, stem:[\lvert E_d \rvert].
+
+Elastic demand:: Demand with stem:[\lvert E_d \rvert > 1]. Quantity demanded changes proportionally more than price.
+
+Unit elasticity (unit-elastic demand):: Demand with stem:[\lvert E_d \rvert = 1]. Quantity demanded changes by the same percentage as price.
+
+Inelastic demand:: Demand with stem:[\lvert E_d \rvert < 1]. Quantity demanded changes proportionally less than price.
+
+Total revenue (TR):: The seller's revenue from sales, stem:[TR = P \times Q]. It is not the same as profit, because costs have not yet been subtracted.
+
+Total-revenue rule (total revenue law):: Along a demand curve, a price increase tends to reduce total revenue when demand is elastic, raise it when demand is inelastic, and leave it unchanged for a small change at a unit-elastic point. For large changes or nonlinear curves, compare the actual endpoints.
+
+Price elasticity of supply:: The percentage change in quantity supplied associated with a one-percent change in price, stem:[E_s = \%\Delta Q_s / \%\Delta P]. Supply is more elastic when sellers can adjust output more readily.
+
+Income elasticity of demand:: The percentage change in quantity demanded associated with a one-percent change in consumer income, stem:[E_I = \%\Delta Q_d / \%\Delta I]. Positive values usually indicate a normal good; negative values usually indicate an inferior good.
+
+Normal good:: A good for which demand tends to rise as income rises, other things equal.
+
+Inferior good:: A good for which demand tends to fall as income rises, other things equal. “Inferior” describes the income relationship, not product quality.
+
+++++
+<section class="graph-card" aria-labelledby="elastic-graph-title">
+  <h3 id="elastic-graph-title">Compare elastic, unit-elastic, and inelastic demand</h3>
+  <p class="graph-description">These three curves use constant elasticity so you can compare responsiveness and total revenue at selected price–quantity points. Curve steepness alone does not identify elasticity without considering the point and axis scales.</p>
+  <div class="elasticity-grid">
+    <section class="elasticity-panel" aria-labelledby="elastic-panel-title">
+      <h4 id="elastic-panel-title">Elastic demand</h4>
+      <div class="chart-canvas" id="elastic-chart" role="img" aria-label="Elastic demand curve and selected market point"></div>
+      <div class="control"><label for="elasticity-elastic">Elasticity magnitude <output id="elasticity-elastic-out"></output></label><input id="elasticity-elastic" type="range" min="1.1" max="3" step="0.1" value="2"></div>
+      <div class="control"><label for="elastic-q">Quantity point <output id="elastic-q-out"></output></label><input id="elastic-q" type="range" min="40" max="80" value="50"></div>
+      <div class="readout" id="elastic-readout" aria-live="polite"></div>
+    </section>
+    <section class="elasticity-panel" aria-labelledby="unit-panel-title">
+      <h4 id="unit-panel-title">Unit-elastic demand</h4>
+      <div class="chart-canvas" id="unit-elastic-chart" role="img" aria-label="Unit-elastic demand curve with total revenue at selected quantity"></div>
+      <div class="control"><label for="unit-scale">Demand scale <output id="unit-scale-out"></output></label><input id="unit-scale" type="range" min="70" max="130" value="100"></div>
+      <div class="control"><label for="unit-q">Quantity point <output id="unit-q-out"></output></label><input id="unit-q" type="range" min="40" max="80" value="50"></div>
+      <div class="readout" id="unit-readout" aria-live="polite"></div>
+    </section>
+    <section class="elasticity-panel" aria-labelledby="inelastic-panel-title">
+      <h4 id="inelastic-panel-title">Inelastic demand</h4>
+      <div class="chart-canvas" id="inelastic-chart" role="img" aria-label="Inelastic demand curve and selected market point"></div>
+      <div class="control"><label for="elasticity-inelastic">Elasticity magnitude <output id="elasticity-inelastic-out"></output></label><input id="elasticity-inelastic" type="range" min="0.3" max="0.9" step="0.1" value="0.6"></div>
+      <div class="control"><label for="inelastic-q">Quantity point <output id="inelastic-q-out"></output></label><input id="inelastic-q" type="range" min="40" max="80" value="50"></div>
+      <div class="readout" id="inelastic-readout" aria-live="polite"></div>
+    </section>
+  </div>
+</section>
+++++
+
+== Production, Productivity, and Costs
+
+Factors of production:: Inputs used to produce goods and services: land and natural resources, labor, physical and human capital, and entrepreneurship.
+
+Short run:: A period in which at least one input is fixed. The short run is defined by what can adjust, not by a set number of days or months.
+
+Long run:: A planning period in which all inputs can be varied. Firms can change scale or enter and leave an industry.
+
+Total product of labor (TPL):: Total output produced with a given amount of labor and other specified inputs.
+
+Marginal product of labor (MPL):: The additional output produced by one more unit of labor, holding other inputs constant: stem:[MPL = \Delta TPL / \Delta L]. It is the slope of the total product curve.
+
+Average product of labor (APL):: Output per unit of labor: stem:[APL = TPL / L].
+
+Increasing marginal returns:: A range where each added unit of labor contributes more output than the previous one, so MPL rises. This can occur when workers specialize while some inputs are fixed.
+
+Increasing returns to a variable input:: Another name often used for increasing marginal returns. It is distinct from increasing returns to scale, which asks how output changes when all inputs rise together.
+
+Diminishing returns (diminishing marginal returns):: A range where each added unit of a variable input contributes less additional output, holding other inputs fixed. Diminishing marginal returns is a short-run production concept and does not by itself mean total output falls.
+
+Total product maximum:: Total product is at a local maximum where MPL reaches zero; beyond that point, additional labor would reduce total output.
+
+Short-run average total cost (Short-Run ATC, SRATC):: A firm's average total cost for a particular set of fixed inputs or plant size.
+
+Long-run average total cost (Long-Run ATC, LRATC):: The lowest average cost the firm can attain at each output when it can choose all inputs and plant size.
+
+Average fixed cost (AFC):: Fixed cost per unit of output, stem:[AFC = FC / Q]. With fixed cost unchanged, AFC falls as output rises.
+
+Average variable cost (AVC):: Variable cost per unit of output, stem:[AVC = VC / Q].
+
+Average total cost (ATC):: Total cost per unit, stem:[ATC = TC / Q = (FC + VC) / Q]. Average total cost equals AFC plus AVC.
+
+Marginal cost (MC):: Additional total cost from producing another unit, stem:[MC = \Delta TC / \Delta Q]. MC intersects AVC and ATC at their respective minimums when the curves are smooth and the minimum is interior.
+
+[[long-run-and-short-run-decisions]]
+The shutdown rule:: In the short run, a firm generally shuts down production if price is below minimum AVC: it cannot cover variable costs. It may continue operating at a loss when price covers AVC and contributes something toward fixed costs.
+
+Exit industry:: In the standard long-run competitive model, firms leave when price remains below ATC and they incur economic losses.
+
+Enter industry:: In the standard long-run competitive model, firms enter when price exceeds ATC and existing firms earn economic profit.
+
+Profit-maximizing output:: A firm chooses output where marginal revenue equals marginal cost (MR = MC), provided producing is worthwhile and the condition identifies a maximum. For a competitive firm, price equals marginal revenue.
+
+Profit:: Economic profit is revenue minus both explicit monetary costs and implicit opportunity costs. In a simplified single-product model, profit is stem:[(P - ATC)Q], or stem:[(MR - ATC)Q] when price equals marginal revenue.
+
+[[product-function]]
+=== The Product Function
+
+The product function relates inputs to output. Holding capital, land, and technology fixed helps isolate how changing labor affects TPL, MPL, and APL. As a useful average–marginal rule, MPL above APL pulls APL upward; MPL below APL pulls it downward.
+
+[[short-run-production-costs]]
+=== Short-run Production Costs
+
+In the short run, fixed costs do not change with output, while variable costs do. MC pulls the average cost curves toward itself: when MC is below an average, that average falls; when MC is above it, that average rises.
+
+[[long-run-production-costs]]
+=== Long-run Production Costs and Scale
+
+Economies of scale:: A range where LRATC falls as output expands. Causes can include specialization, spreading fixed setup costs, and more efficient technology.
+
+Diseconomies of scale:: A range where LRATC rises as output expands, perhaps because coordination or management becomes more difficult.
+
+Minimum efficient scale (MES):: The smallest output at which LRATC reaches its minimum, stem:[MES = \min\{Q : LRATC(Q) \text{ is minimized}\}]. If LRATC has a flat minimum, MES is the left edge of that minimum-cost range.
+
+++++
+<section class="graph-card" aria-labelledby="scale-graph-title">
+  <h3 id="scale-graph-title">Explore scale economies and minimum efficient scale</h3>
+  <p class="graph-description">The left graph uses a stylized U-shaped long-run average cost curve. The right graph isolates how the location and level of minimum cost can vary. These curves illustrate possible shapes; they do not estimate a real firm's costs.</p>
+  <div class="graph-body scale-grid">
+    <div>
+      <h4>Economies and diseconomies of scale</h4>
+      <div class="chart"><div class="chart-canvas" id="diseconomies-chart" role="img" aria-label="Long-run average cost curve showing economies and diseconomies of scale"></div></div>
+      <div class="control"><label for="diseconomies-mes">Minimum-cost scale (MES) <output id="diseconomies-mes-out"></output></label><input id="diseconomies-mes" type="range" min="25" max="70" value="42"></div>
+      <div class="control"><label for="diseconomies-strength">Diseconomies intensity <output id="diseconomies-strength-out"></output></label><input id="diseconomies-strength" type="range" min="0.5" max="2.5" step="0.1" value="1.5"></div>
+      <div class="readout" id="diseconomies-readout" aria-live="polite"></div>
+    </div>
+    <div>
+      <h4>Minimum efficient scale</h4>
+      <div class="chart"><div class="chart-canvas" id="mes-chart" role="img" aria-label="Long-run average total cost curve with minimum efficient scale marked"></div></div>
+      <div class="control"><label for="mes-quantity">MES quantity <output id="mes-quantity-out"></output></label><input id="mes-quantity" type="range" min="25" max="75" value="50"></div>
+      <div class="control"><label for="mes-floor">Minimum average cost <output id="mes-floor-out"></output></label><input id="mes-floor" type="range" min="20" max="50" value="30"></div>
+      <div class="readout" id="mes-readout" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+++++
+
+== Firms, Market Structure, and Profit
+
+[[types-of-profit]]
+Accounting profit:: Total revenue minus explicit costs such as wages, rent, and materials paid for in money. It does not subtract the owner's opportunity costs.
+
+Economic profit:: Total revenue minus explicit and implicit costs, including the value of the next-best use of the owner's time and resources.
+
+Normal economic profit:: Zero economic profit: revenue covers both explicit costs and the opportunity costs of resources. This is not zero accounting profit.
+
+Entry and exit:: In a competitive model, positive economic profit (often shown as price above ATC) encourages entry; persistent economic losses (price below ATC) encourage exit. These responses tend to move long-run economic profit toward zero, which still allows a normal return to resources.
+
+Perfect competition:: A model with many small firms selling a standardized product and free entry and exit. An individual firm takes the market price as given; the model is a benchmark, not a description of every real market.
+
+Productive efficiency:: Producing at the minimum point of ATC. In the standard long-run perfect-competition model, entry and exit lead firms toward this outcome.
+
+Allocative efficiency:: Producing the quantity where marginal benefit to society equals marginal cost to society. In a competitive market with no externalities or other market failures, this corresponds to price equaling marginal cost.
+
+Long-run equilibrium:: In the standard competitive model, firms have no incentive to enter or exit; economic profit is zero and firms produce at minimum LRATC.
+
+Constant cost industry:: An industry whose long-run supply is horizontal in the textbook model because expansion does not change input prices or firms' costs.
+
+Increasing cost industry:: An industry whose long-run supply slopes upward because industry expansion raises input costs or otherwise raises firms' costs.
+
+Decreasing cost industry:: An industry whose long-run supply slopes downward because expansion lowers firms' costs, for example through external economies.
+
+Fragmented market:: A market with many firms, each accounting for a small share of total sales or production.
+
+Concentrated market:: A market where a small number of firms account for a large share of sales or production. Concentration alone does not prove firms exercise market power.
+
+Imperfect competition:: Market settings in which firms face downward-sloping demand or strategic constraints, so they may influence price. The label covers several different market structures.
+
+Monopoly:: A market with one seller and substantial barriers to entry. A single-price monopolist chooses output where MR = MC and then charges the price buyers will pay for that output; typically price exceeds marginal revenue and marginal cost.
+
+Marginal revenue (MR):: The additional revenue from selling one more unit. For a competitive firm, MR equals market price; for a firm facing downward-sloping demand, selling more may require lowering price, so MR is below price.
+
+Natural monopoly:: A market where one firm can supply the market at lower average cost than multiple firms, often because LRATC continues to fall over the relevant range. High fixed costs are common, but the defining feature is the cost structure, not simply firm size.
+
+Single-price monopoly:: A monopolist that charges the same price to all buyers. Compared with the efficient quantity under standard assumptions, it typically restricts output and creates deadweight loss.
+
+Price discriminating monopoly (price discrimination):: Charging different prices to different buyers for the same good when price differences are not explained by cost differences. It requires market power and a way to limit resale; it is not exclusive to monopolies. With perfect information and no externalities, ideal first-degree discrimination can reach the efficient quantity while the firm captures the surplus.
+
+Lump sum tax:: A fixed tax that does not vary with output. For a firm it raises fixed cost and lowers profit, but does not change marginal cost; in the standard model it therefore does not change the profit-maximizing output.
+
+Oligopoly:: A market dominated by a few firms whose decisions are interdependent. Each firm's best choice can depend on how rivals respond.
+
+Monopolistic competition:: A market with many sellers offering differentiated products and relatively open entry. In standard long-run models, entry erodes economic profit, while product differentiation can leave firms with excess capacity.
+
+Productive inefficient (productive inefficiency) in monopolistic competition:: In the textbook long-run model, a firm produces below the output that minimizes ATC. This is called excess capacity; it does not necessarily mean the firm could expand without affecting demand or costs.
+
+Monopsony:: A market with one major buyer. A monopsonist may influence the price it pays for an input.
+
+Oligopsony:: A market in which a small number of buyers account for most purchases.
+
+== Strategic Behavior
+
+Dominant strategy:: A strategy that gives a player a better outcome than its alternatives no matter what the other players choose.
+
+Nash equilibrium:: A set of strategies where no player can improve their outcome by changing strategy alone, given the other players' choices.
+
+Pareto improvement:: A change that makes at least one person better off without making anyone else worse off.
+
+Pareto optimality:: A situation where no further Pareto improvement is possible. An outcome can be Pareto optimal yet unequal.
+
+Cartel:: An agreement among firms to coordinate output or prices instead of competing. Each member may have an incentive to secretly expand output, which makes cartels difficult to sustain.
+
+[[game-theory-of-cartels]]
+=== Game Theory of Cartels
+
+Game theory studies choices where each participant's outcome depends on what others do. A cartel may raise joint profit by restricting output, but each firm can gain individually by cheating; a Nash equilibrium describes stable choices, not necessarily the best outcome for society.
+
+[[factor-markets]]
+== Labor and Factor Markets
+
+Wage rate (W):: The price paid for a unit of labor, such as an hour of work.
+
+Total factor cost (TFC):: The total cost of inputs used by a firm. Labor cost in a simple competitive labor market is stem:[TFC_L = W \times Q_L].
+
+Marginal factor cost (MFC):: The change in total factor cost from hiring one more unit of an input, stem:[MFC_L = \Delta TFC_L / \Delta Q_L]. For a wage-taking firm, MFC equals the wage. A monopsonist may face MFC above the wage because attracting more workers requires raising pay.
+
+Marginal revenue product of labor (MRPL):: The extra revenue generated by one more unit of labor. In a competitive output market, stem:[MRP_L = P \times MP_L]; more generally, it is marginal revenue times marginal product.
+
+Quantity of labor demanded by a firm (Q labor demanded by a firm):: A profit-maximizing firm hires labor up to the point where MRPL equals MFC. With competitive labor supply to the firm, this is stem:[MRP_L = W].
+
+Labor supply curve:: The relationship between the wage and the amount of labor people are willing to provide, reflecting choices between paid work and other uses of time.
+
+Labor demand curve:: The horizontal sum of individual firms' labor-demand schedules. It is derived from firms' demand for workers based on the value of their marginal product.
+
+Changes in factor demand:: Demand for labor can shift when the output price, demand for the firm's product, worker productivity, or prices of complementary inputs change. For example, higher demand for a product may raise its marginal revenue and therefore MRPL.
+
+Changes in factor supply:: Labor supply can shift with migration, demographics, preferences, education, and other changes in workers' available time or skills. More immigration can increase the available labor supply, all else equal.
+
+Minimize costs and maximize profits in competitive factor markets:: When choosing multiple inputs, a firm can minimize the cost of a target output by equalizing marginal product per dollar across inputs: stem:[MP_L/W = MP_K/R], where stem:[R] is the rental price of capital, subject to production and market assumptions.
+
+Competitive wage:: The wage that clears a competitive labor market, where labor supplied equals labor demanded.
+
+Quantity of labor in a monopsony:: A monopsonist hires labor where MRPL = MFC. Because MFC is above the supply curve's wage, employment is typically below the competitive outcome in the basic model.
+
+Price of labor in a monopsony:: After choosing employment where MRPL = MFC, the monopsonist pays the wage shown by the labor-supply curve at that quantity.
+
+Minimum wage in a monopsony:: A minimum wage set at an appropriate level can raise wages and employment in the basic monopsony model by flattening the firm's marginal hiring cost over part of the labor supply. The result depends on the wage level and model assumptions; it is not a universal rule.
+
+++++
+<section class="graph-card" aria-labelledby="mrpl-graph-title">
+  <h3 id="mrpl-graph-title">Explore a firm's labor demand</h3>
+  <p class="graph-description">MRPL equals output price times marginal product in this competitive-output example. The firm hires to the point where MRPL meets the wage; the model assumes the firm takes the wage as given.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="mrpl-chart" role="img" aria-label="Marginal revenue product of labor and wage hiring threshold"></div></div>
+    <div class="controls">
+      <div class="control"><label for="mrpl-productivity">Productivity <output id="mrpl-productivity-out"></output></label><input id="mrpl-productivity" type="range" min="5" max="20" value="12"></div>
+      <div class="control"><label for="mrpl-price">Output price <output id="mrpl-price-out"></output></label><input id="mrpl-price" type="range" min="1" max="5" step="0.1" value="3"></div>
+      <div class="control"><label for="mrpl-wage">Wage <output id="mrpl-wage-out"></output></label><input id="mrpl-wage" type="range" min="5" max="50" value="25"></div>
+      <div class="readout" id="mrpl-readout" aria-live="polite"></div>
+      <p class="parameter-guide">Productivity and output price shift labor demand; a higher wage lowers the labor demanded. If the wage exceeds MRPL for every worker, this firm hires none.</p>
+    </div>
+  </div>
+</section>
+++++
+
+== Externalities, Social Efficiency, and Public Goods
+
+Marginal private benefit (MPB):: The additional benefit received by the person making a choice.
+
+Marginal social benefit (MSB):: The additional benefit to everyone affected by a choice, including people outside the transaction. It equals private benefit plus any external benefit.
+
+Marginal private cost (MPC):: The additional cost paid by the person or firm making a choice.
+
+Marginal social cost (MSC):: The additional cost to everyone affected by a choice, including external costs not paid by the buyer or seller.
+
+Externality:: A cost or benefit of an activity that falls on someone who is not part of the transaction. It can cause private decisions to differ from socially efficient choices.
+
+Socially efficient outcome:: The quantity where marginal social benefit equals marginal social cost: stem:[MSB = MSC].
+
+Externalities & deadweight loss (externalities and deadweight loss):: Deadweight loss is the lost gains from trade when quantity differs from the efficient quantity. With an externality, the relevant comparison is between private-market quantity and the quantity where MSB = MSC.
+
+Positive externality:: An external benefit, so MSB exceeds MPB. A subsidy can encourage more of the activity; the appropriate subsidy depends on the marginal external benefit at the efficient quantity.
+
+Negative externality:: An external cost, so MSC exceeds MPC. A tax can discourage the activity; the efficient per-unit tax in the basic model equals marginal external cost at the efficient quantity.
+
+Rival good:: A good whose use by one person reduces the amount available for others.
+
+Excludable good:: A good where access can be limited to people who pay or otherwise qualify.
+
+Private good:: A good that is both rival and excludable.
+
+Public good:: A good that is both non-rival and non-excludable. Because people may benefit without paying, private markets can undersupply it (the free-rider problem).
+
+Common resource/good:: A rival but non-excludable resource. Uncoordinated use can lead to overuse, known as the tragedy of the commons.
+
+Artificially scarce good:: A non-rival good made excludable, often through access controls or intellectual-property rights.
+
+== Inequality
+
+Lorenz curve:: A graph comparing the cumulative share of a population (x-axis, from poorest to richest) with its cumulative share of income or wealth (y-axis). Greater distance from the 45-degree equality line indicates more inequality.
+
+Gini coefficient:: A summary measure of inequality between 0 and 1 (or 0 and 100). Zero represents perfect equality and one represents maximal inequality in the idealized measure. It summarizes a distribution but does not show where in the distribution inequality occurs.
+
+== Macroeconomics
+
+This section is reserved for macroeconomics concepts. The current notes do not yet define macroeconomic terms.
+
+== Interactive Models: Assumptions and Limits
+
+The graphs use deliberately simple curves so one relationship can be changed at a time. Their numerical scales are illustrative rather than estimates. A model's result follows from its assumptions; real outcomes may also depend on institutions, expectations, market power, adjustment costs, and other factors not shown here.
+
+++++
+<script src="assets/graphs.js"></script>
+++++
