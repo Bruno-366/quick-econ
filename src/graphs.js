@@ -427,6 +427,43 @@ function initMrpl() {
   bind("mrpl-wage", "mrpl-wage-out", value => `$${value}/hour`, update);
 }
 
+function initLorenz() {
+  const chart = createChart(
+    "lorenz-chart",
+    "Cumulative population share (%)",
+    "Cumulative income share (%)",
+  );
+  addArea(chart, "inequality-area", "Inequality gap", COLORS.gold);
+  addLine(chart, "equality", "Line of perfect equality", COLORS.muted, { dash: [6, 4], strokeWidth: 2 });
+  addLine(chart, "lorenz", "Lorenz curve", COLORS.purple, { strokeWidth: 4 });
+  function update(parameter) {
+    const points = range(0, 100, 100).map(x => ({
+      x,
+      y: 100 * Math.pow(x / 100, parameter),
+    }));
+    const areaUnderCurve = points.slice(1).reduce((area, point, index) => {
+      const previous = points[index];
+      return area + (point.x - previous.x) * (point.y + previous.y) / 2;
+    }, 0) / 10000;
+    const gini = clamp(1 - 2 * areaUnderCurve, 0, 1);
+    setData(chart, "inequality-area", points.map(point => ({
+      x: point.x,
+      upper: point.x,
+      lower: point.y,
+    })));
+    setData(chart, "equality", [{ x: 0, y: 0 }, { x: 100, y: 100 }]);
+    setData(chart, "lorenz", points);
+    document.getElementById("lorenz-readout").textContent =
+      `Gini coefficient: ${gini.toFixed(3)} (${(gini * 100).toFixed(1)} on a 0–100 scale).`;
+  }
+  bind(
+    "lorenz-inequality",
+    "lorenz-inequality-out",
+    value => value.toFixed(1),
+    update,
+  );
+}
+
 initBudget();
 initPpf();
 initSurplus();
@@ -461,3 +498,4 @@ initElasticityChart({
 initDiseconomies();
 initMes();
 initMrpl();
+initLorenz();
