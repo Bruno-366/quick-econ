@@ -34,11 +34,11 @@ remember to include the budget in the equation (it's a constant)"
 ||Supply||
 ||Demand||
 4+h|[[price-elasticity]]Price Elasticity
-||Price elasticity of demand||
+||Price elasticity of demand|Ed = |(% change in quantity demanded) / (% change in price)||Measures how responsively quantity demanded changes with price
 ||unit elasticity|1|
 ||inelastic|< 1|
 ||elastic|> 1|
-||total revenue law||
+||total revenue law||Elastic demand: price and total revenue move in opposite directions. Inelastic demand: they move in the same direction. Unit elastic: total revenue is unchanged.
 ||Price elasticity of supply||
 ||Income elasticity of demand||can be used to determine inferior vs normal good
 4+h|[[government-intervention]]Government intervention: Price and quantity control, and tax incidence
@@ -58,33 +58,33 @@ remember to include the budget in the equation (it's a constant)"
 ||Short-run||at least 1 input is fixed
 ||Long-run||0 inputs are fixed
 |TPL|Total Product of Labor||eg: Total Product of Labor = TPL
-|MPL|Marginal Product of Labor|MPL =  Output Labor|eg: Marginal Product of Labor = MPL can be seen as the slope
+|MPL|Marginal Product of Labor|MPL = ΔTPL / ΔL|Additional output from one more unit of labor; it is the slope of the total product curve
 |APL|Average Product of Labor||"if MP > AP then one more unit of input will increase AP
 if MP < AP then one more unit of input will decrease AP"
 ||Increasing returns|MPL2 > MPL1|probably due to economies of scale
 ||Diminishing returns|MPL2 < MPL1|
 ||Total Product||is maximized at MP = 0
 4+h|[[short-run-production-costs]]Short-run production costs
-|AFC|Average Fixed Cost|AFC = FCOutput|AFC↓ Always on the short-run
-|AVC|Average Variable Cost|AVC = VCOutput|"AVC↓ when MC = AVC (they intersect), then AVC↑
+|AFC|Average Fixed Cost|AFC = FC / Q|AFC decreases as output rises
+|AVC|Average Variable Cost|AVC = VC / Q|"AVC falls before MC = AVC, then rises
 Willing to produce as long as P > AVC"
-|ATC|Average Total Cost|ATC = FC+VCOutput|"ATC↓ when MC = ATC (they intersect), then ATC↑
+|ATC|Average Total Cost|ATC = (FC + VC) / Q = TC / Q|"ATC falls before MC = ATC, then rises
 Profit = (MR - ATC) * Q"
-|MC|Marginal Cost|MC = TC Output|"think “average” as well
+|MC|Marginal Cost|MC = ΔTC / ΔQ|"Additional cost of one more unit of output
 Produce until MC = MR"
 4+h|[[long-run-production-costs]]Long-run production costs
 |SR ATC|Short-Run ATC||
 |LR ATC|Long-Run ATC||
 ||Economies of Scale||
 ||Diseconomies of scale||
-|MES|Minimum Efficient Scale|MES = MCATC=1|where Long-Run ATC are minimized
+|MES|Minimum Efficient Scale|Q at minimum LR ATC|The smallest output at which long-run average total cost is minimized
 ||Fragmented Market||high number of firms having a low proportion of the total production
 ||Concentrated Market||low number of firms having a high proportion of the total production
 4+h|[[types-of-profit]]Types of profit
 ||Economic profit||Also implicit costs (ie opportunity costs)
 ||Accounting profit||Only explicit costs
-||Normal economic profit||"Economic Profit is zero
-Total Revenue + Implicit Costs + Explicit Costs = 0"
+||Normal economic profit||"Economic profit is zero
+Total Revenue - Explicit Costs - Implicit Costs = 0"
 4+h|[[long-run-and-short-run-decisions]]Long-run and Short-run decisions
 ||The shutdown rule||Short-Run: when P < AVC
 ||Exit Industry||Long-Run: when P < ATC, ie economics losses are being made
@@ -140,7 +140,7 @@ Mostly likely reached through coordination"
 4+h|Factor Markets (see the product function) [[factor-markets]]
 |W|Wage rate||Price of labor
 |TFC|Total Factor Cost|TFCL=WQL|How much the factors of production is costing a firm
-|MFC|Marginal Factor Cost|MFCL=TFCL|Change in Total Factor Cost
+|MFC|Marginal Factor Cost|MFCL = ΔTFCL / ΔQL|Change in Total Factor Cost from hiring one more unit of labor
 |MPL|Marginal Product of Labor||Additional output a firm produces by using one more unit of labor
 |MRPL|"Marginal Revenue Product
 (of Labor)"|MRPL=P MPL|"Additional revenue a firm gets by using one more unit of labor

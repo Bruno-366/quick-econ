@@ -174,8 +174,10 @@ function initPpf() {
     setData(chart, "efficient", [{ x, y, label: "Efficient" }]);
     setData(chart, "inefficient", [{ x: maxA * 0.35, y: maxB * 0.25, label: "Inefficient" }]);
     setData(chart, "unattainable", [{ x: maxA * 0.68, y: maxB * 0.94, label: "Outside" }]);
+    const u = x / maxA;
+    const opportunityCostA = (y / x) * (Math.pow(u, curvature) / (1 - Math.pow(u, curvature)));
     document.getElementById("ppf-readout").textContent =
-      `At the highlighted efficient point, producing ${x.toFixed(0)} of Good A means giving up ${Math.max(0, maxB - y).toFixed(0)} of Good B compared with specializing in Good B.`;
+      `At this efficient point, producing about ${x.toFixed(0)} units of Good A requires about ${y.toFixed(0)} units of Good B. A small increase in Good A sacrifices approximately ${opportunityCostA.toFixed(2)} units of Good B.`;
   }
   bind("ppf-x", "ppf-x-out", value => value, update);
   bind("ppf-y", "ppf-y-out", value => value, update);
@@ -195,7 +197,7 @@ function initSurplus() {
     const a = Number(document.getElementById("cs-demand").value);
     const b = Number(document.getElementById("cs-demand-slope").value);
     const c = Number(document.getElementById("cs-supply").value);
-    const supplySlope = 0.7;
+    const supplySlope = Number(document.getElementById("cs-supply-slope").value);
     const quantity = clamp((a - c) / (b + supplySlope), 0, 100);
     const price = a - b * quantity;
     const demand = lineData(x => a - b * x);
@@ -215,6 +217,7 @@ function initSurplus() {
   bind("cs-demand", "cs-demand-out", value => value, update);
   bind("cs-demand-slope", "cs-demand-slope-out", value => value.toFixed(1), update);
   bind("cs-supply", "cs-supply-out", value => value, update);
+  bind("cs-supply-slope", "cs-supply-slope-out", value => value.toFixed(1), update);
 }
 
 function initMarketGap() {
@@ -275,7 +278,7 @@ function initElasticityChart({ chartId, elasticityId, elasticityOutputId, quanti
     const revenue = q * price;
     document.getElementById(readoutId).textContent = elasticity === 1
       ? `At Q = ${q}, P ≈ ${price.toFixed(1)} and total revenue ≈ ${revenue.toFixed(0)}. Since elasticity is exactly 1, other points on this curve have the same total revenue.`
-      : `At Q = ${q}, P ≈ ${price.toFixed(1)} and total revenue ≈ ${revenue.toFixed(0)}. |E| = ${e.toFixed(1)} means quantity responds ${elasticity > 1 ? "more than proportionally" : "less than proportionally"} to price.`;
+      : `At Q = ${q}, P ≈ ${price.toFixed(1)} and total revenue ≈ ${revenue.toFixed(0)}. |E| = ${e.toFixed(1)} means quantity responds ${e > 1 ? "more than proportionally" : "less than proportionally"} to price.`;
   }
   if (elasticityId) bind(elasticityId, elasticityOutputId, value => value.toFixed(1), update);
   if (scaleId) bind(scaleId, scaleOutputId, value => value, update);
@@ -314,7 +317,7 @@ function initMes() {
     setData(chart, "mes-guides", [{ x: quantity, y: 0 }, { x: quantity, y: 100 }]);
     setData(chart, "minimum", [{ x: quantity, y: floor, label: "MES" }]);
     document.getElementById("mes-readout").textContent =
-      `Minimum efficient scale is ${quantity} units, where long-run average total cost reaches ${floor}. Beyond this output, further expansion does not reduce average cost in this model.`;
+      `Minimum efficient scale is ${quantity} units, where long-run average total cost reaches ${floor}. Beyond this point, this stylized curve begins to rise because it models diseconomies of scale.`;
   }
   bind("mes-quantity", "mes-quantity-out", value => value, update);
   bind("mes-floor", "mes-floor-out", value => value, update);
@@ -329,8 +332,12 @@ function initMrpl() {
     const productivity = Number(document.getElementById("mrpl-productivity").value);
     const price = Number(document.getElementById("mrpl-price").value);
     const wage = Number(document.getElementById("mrpl-wage").value);
-    const mrpl = labor => clamp(productivity * price * Math.pow(Math.max(0, 100 - labor), 0.75) / 31.62, 0, 100);
-    const hiring = clamp(100 - Math.pow(wage * 31.62 / (productivity * price), 4 / 3), 0, 100);
+    const mpl = labor => productivity * Math.sqrt(Math.max(0, 1 - labor / 100));
+    const mrpl = labor => clamp(price * mpl(labor), 0, 100);
+    const maxMRPL = mrpl(0);
+    const hiring = maxMRPL > 0
+      ? clamp(100 * (1 - Math.pow(wage / maxMRPL, 2)), 0, 100)
+      : 0;
     setData(chart, "mrpl", lineData(mrpl));
     setData(chart, "wage", [{ x: 0, y: wage }, { x: 100, y: wage }]);
     setData(chart, "hire", wage <= mrpl(0)
