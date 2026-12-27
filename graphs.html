@@ -47,6 +47,12 @@
       overflow: hidden;
     }
     .graph-card h2 { margin: 0; padding: 20px 22px 12px; font-size: 21px; }
+    .graph-description {
+      margin: 0;
+      padding: 0 22px 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
     .graph-body {
       display: grid;
       grid-template-columns: minmax(260px, 1fr) 220px;
@@ -70,6 +76,12 @@
       line-height: 1.55;
       margin-top: 14px;
       padding: 10px;
+    }
+    .parameter-guide {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 14px 0 0;
     }
     .axis { stroke: #334155; stroke-width: 2; }
     .grid { stroke: #e5eaf2; stroke-width: 1; }
@@ -98,6 +110,7 @@
   <main>
     <section class="graph-card" id="ppf-card">
       <h2>1. Production Possibilities Frontier</h2>
+      <p class="graph-description">The curve shows the maximum combinations of two goods an economy can produce when all resources are used efficiently. A point on the curve is efficient, a point inside it is inefficient, and a point outside it is unattainable with current resources.</p>
       <div class="graph-body">
         <div class="chart"><svg id="ppf-chart" viewBox="0 0 600 360" role="img" aria-label="Production possibilities frontier chart"></svg></div>
         <div class="controls">
@@ -105,12 +118,14 @@
           <div class="control"><label>Good B maximum <output id="ppf-y-out"></output></label><input id="ppf-y" type="range" min="40" max="100" value="70"></div>
           <div class="control"><label>Curvature <output id="ppf-curvature-out"></output></label><input id="ppf-curvature" type="range" min="1" max="3" step="0.1" value="1.5"></div>
           <div class="readout" id="ppf-readout"></div>
+          <p class="parameter-guide">Increasing either maximum shifts that endpoint outward. Higher curvature makes the tradeoff increasingly steep as more of a good is produced, illustrating increasing opportunity cost.</p>
         </div>
       </div>
     </section>
 
     <section class="graph-card" id="surplus-card">
       <h2>2. Consumer &amp; Producer Surplus</h2>
+      <p class="graph-description">The intersection of demand and supply determines the market equilibrium. Consumer surplus is the area below demand and above the equilibrium price; producer surplus is the area above supply and below the equilibrium price.</p>
       <div class="graph-body">
         <div class="chart"><svg id="surplus-chart" viewBox="0 0 600 360" role="img" aria-label="Consumer and producer surplus chart"></svg></div>
         <div class="controls">
@@ -118,48 +133,56 @@
           <div class="control"><label>Demand slope <output id="cs-demand-slope-out"></output></label><input id="cs-demand-slope" type="range" min="1" max="3" step="0.1" value="2"></div>
           <div class="control"><label>Supply cost <output id="cs-supply-out"></output></label><input id="cs-supply" type="range" min="10" max="60" value="20"></div>
           <div class="readout" id="cs-readout"></div>
+          <p class="parameter-guide">A higher demand intercept places more value on the good. A steeper demand curve reduces equilibrium quantity and changes consumer willingness to pay. A higher supply cost makes producers require a higher price, shifting equilibrium upward.</p>
         </div>
       </div>
     </section>
 
     <section class="graph-card" id="market-card">
       <h2>3. Surplus and Shortage</h2>
+      <p class="graph-description">This graph compares quantity demanded with quantity supplied at the price set by the slider. Above equilibrium, excess supply creates a surplus; below equilibrium, excess demand creates a shortage.</p>
       <div class="graph-body">
         <div class="chart"><svg id="market-chart" viewBox="0 0 600 360" role="img" aria-label="Market surplus and shortage chart"></svg></div>
         <div class="controls">
           <div class="control"><label>Market price <output id="market-price-out"></output></label><input id="market-price" type="range" min="10" max="90" value="40"></div>
           <div class="control"><label>Supply slope <output id="market-supply-out"></output></label><input id="market-supply" type="range" min="1" max="4" step="0.1" value="2"></div>
           <div class="readout" id="market-readout"></div>
+          <p class="parameter-guide">Changing price moves the horizontal control line and directly changes the gap between quantity demanded and supplied. A steeper supply curve makes quantity supplied less responsive to price changes.</p>
         </div>
       </div>
     </section>
 
     <section class="graph-card" id="elasticity-card">
       <h2>4. Elastic, Unit Elastic &amp; Inelastic Demand</h2>
+      <p class="graph-description">The curve shows how quantity demanded responds to price at a selected quantity point. Elasticity determines whether a price change causes a proportionally larger or smaller change in quantity and how total revenue responds.</p>
       <div class="graph-body">
         <div class="chart"><svg id="elasticity-chart" viewBox="0 0 600 360" role="img" aria-label="Elasticity comparison chart"></svg></div>
         <div class="controls">
           <div class="control"><label>Elasticity <output id="elasticity-out"></output></label><input id="elasticity" type="range" min="0.3" max="3" step="0.1" value="1"></div>
           <div class="control"><label>Quantity point <output id="elasticity-q-out"></output></label><input id="elasticity-q" type="range" min="20" max="80" value="50"></div>
           <div class="readout" id="elasticity-readout"></div>
+          <p class="parameter-guide">Move the elasticity slider below 1 for inelastic demand, to 1 for unit elasticity, or above 1 for elastic demand. The quantity point selects where the response is evaluated along the curve.</p>
         </div>
       </div>
     </section>
 
     <section class="graph-card" id="scale-card">
       <h2>5. Diseconomies of Scale &amp; Minimum Efficient Scale</h2>
+      <p class="graph-description">The long-run average total cost curve shows how average cost changes as a firm expands output. The lowest point is minimum efficient scale (MES); output before the minimum generally benefits from economies of scale, while output after it experiences rising diseconomies of scale.</p>
       <div class="graph-body">
         <div class="chart"><svg id="scale-chart" viewBox="0 0 600 360" role="img" aria-label="Long-run average total cost chart"></svg></div>
         <div class="controls">
           <div class="control"><label>MES quantity <output id="scale-mes-out"></output></label><input id="scale-mes" type="range" min="25" max="75" value="45"></div>
           <div class="control"><label>Curve width <output id="scale-width-out"></output></label><input id="scale-width" type="range" min="15" max="50" value="28"></div>
           <div class="readout" id="scale-readout"></div>
+          <p class="parameter-guide">MES quantity moves the minimum-cost point left or right. Curve width narrows or broadens the range of output where average total cost stays near its minimum.</p>
         </div>
       </div>
     </section>
 
     <section class="graph-card" id="mrpl-card">
       <h2>6. Marginal Revenue Product of Labor</h2>
+      <p class="graph-description">The downward-sloping MRPL curve shows the extra revenue from hiring each additional worker. A firm maximizes profit by comparing MRPL with the marginal cost of labor, or wage, and hiring where the two are equal.</p>
       <div class="graph-body">
         <div class="chart"><svg id="mrpl-chart" viewBox="0 0 600 360" role="img" aria-label="Marginal revenue product of labor chart"></svg></div>
         <div class="controls">
@@ -167,6 +190,7 @@
           <div class="control"><label>Output price <output id="mrpl-price-out"></output></label><input id="mrpl-price" type="range" min="1" max="5" step="0.1" value="3"></div>
           <div class="control"><label>Wage <output id="mrpl-wage-out"></output></label><input id="mrpl-wage" type="range" min="5" max="50" value="25"></div>
           <div class="readout" id="mrpl-readout"></div>
+          <p class="parameter-guide">Higher productivity or a higher output price shifts MRPL upward and increases labor demand. A higher wage moves the hiring threshold to fewer workers; if wages exceed MRPL for every modeled worker, no labor is demanded.</p>
         </div>
       </div>
     </section>
