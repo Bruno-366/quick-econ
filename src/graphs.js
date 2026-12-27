@@ -88,7 +88,7 @@ function addLine(chart, key, name, color, options = {}) {
         strokeWidth: 2,
       }));
       if (dataItem.dataContext.label) {
-        point.children.push(am5.Label.new(root, {
+        const labelSettings = {
           text: dataItem.dataContext.label,
           x: 9,
           centerY: am5.p50,
@@ -107,6 +107,31 @@ function addLine(chart, key, name, color, options = {}) {
           paddingRight: 4,
           paddingTop: 2,
           paddingBottom: 2,
+        };
+        if (dataItem.dataContext.labelPlacement === "above-left") {
+          Object.assign(labelSettings, {
+            x: -8,
+            y: -8,
+            centerX: am5.p100,
+            centerY: am5.p100,
+          });
+        } else if (dataItem.dataContext.labelPlacement === "above-right") {
+          Object.assign(labelSettings, {
+            x: 8,
+            y: -8,
+            centerX: 0,
+            centerY: am5.p100,
+          });
+        } else if (dataItem.dataContext.labelPlacement === "below-right") {
+          Object.assign(labelSettings, {
+            x: 8,
+            y: 8,
+            centerX: 0,
+            centerY: 0,
+          });
+        }
+        point.children.push(am5.Label.new(root, {
+          ...labelSettings,
         }));
       }
       return am5.Bullet.new(root, { sprite: point });
@@ -156,8 +181,57 @@ function bind(id, outputId, format, update) {
   render();
 }
 
+function initBudget() {
+  const chart = createChart("budget-chart", "Good X (units)", "Good Y (units)", 150, 150);
+  addArea(chart, "affordable", "Affordable combinations", COLORS.blue);
+  addLine(chart, "budget-line", "Budget line", COLORS.ink, { strokeWidth: 4 });
+  addLine(chart, "intercepts", "All-budget intercepts", COLORS.gold, { bullets: true, radius: 7 });
+  addLine(chart, "affordable-bundle", "Affordable bundle", COLORS.green, { bullets: true, radius: 7 });
+  addLine(chart, "over-budget-bundle", "Over-budget bundle", COLORS.red, { bullets: true, radius: 7 });
+  function update() {
+    const budget = Number(document.getElementById("budget-amount").value);
+    const priceX = Number(document.getElementById("budget-price-x").value);
+    const priceY = Number(document.getElementById("budget-price-y").value);
+    const quantityX = Number(document.getElementById("budget-quantity-x").value);
+    const quantityY = Number(document.getElementById("budget-quantity-y").value);
+    const xIntercept = budget / priceX;
+    const yIntercept = budget / priceY;
+    const spending = priceX * quantityX + priceY * quantityY;
+    const bundle = {
+      x: quantityX,
+      y: quantityY,
+      label: `(${quantityX}, ${quantityY})`,
+    };
+    setData(chart, "affordable", range(0, xIntercept, 50).map(x => ({
+      x, upper: yIntercept * (1 - x / xIntercept), lower: 0,
+    })));
+    setData(chart, "budget-line", [{ x: 0, y: yIntercept }, { x: xIntercept, y: 0 }]);
+    setData(chart, "intercepts", [
+      {
+        x: xIntercept,
+        y: 0,
+        label: `Max X: ${xIntercept.toFixed(1)}`,
+        labelPlacement: xIntercept < 130 ? "above-right" : "above-left",
+      },
+      { x: 0, y: yIntercept, label: `Max Y: ${yIntercept.toFixed(1)}`, labelPlacement: "below-right" },
+    ]);
+    setData(chart, spending <= budget ? "affordable-bundle" : "over-budget-bundle", [bundle]);
+    setData(chart, spending <= budget ? "over-budget-bundle" : "affordable-bundle", []);
+    const result = spending <= budget
+      ? `Affordable: this bundle costs $${spending.toFixed(2)}, leaving $${(budget - spending).toFixed(2)}.`
+      : `Over budget: this bundle costs $${spending.toFixed(2)}, which is $${(spending - budget).toFixed(2)} more than the budget.`;
+    document.getElementById("budget-readout").textContent =
+      `The budget line reaches ${xIntercept.toFixed(1)} units of Good X or ${yIntercept.toFixed(1)} units of Good Y if all $${budget} is spent on one good. ${result}`;
+  }
+  bind("budget-amount", "budget-amount-out", value => `$${value}`, update);
+  bind("budget-price-x", "budget-price-x-out", value => `$${value}/unit`, update);
+  bind("budget-price-y", "budget-price-y-out", value => `$${value}/unit`, update);
+  bind("budget-quantity-x", "budget-quantity-x-out", value => `${value} units`, update);
+  bind("budget-quantity-y", "budget-quantity-y-out", value => `${value} units`, update);
+}
+
 function initPpf() {
-  const chart = createChart("ppf-chart", "Good A", "Good B", 100);
+  const chart = createChart("ppf-chart", "Good A output (units)", "Good B output (units)", 100);
   addLine(chart, "frontier", "Production possibilities frontier", COLORS.blue, { strokeWidth: 4 });
   addLine(chart, "efficient", "Efficient", COLORS.green, { bullets: true, radius: 7 });
   addLine(chart, "inefficient", "Inefficient", COLORS.gold, { bullets: true, radius: 7 });
@@ -165,7 +239,8 @@ function initPpf() {
   function update() {
     const maxA = Number(document.getElementById("ppf-x").value);
     const maxB = Number(document.getElementById("ppf-y").value);
-    const curvature = Number(document.getElementById("ppf-curvature").value);
+    const specialization = Number(document.getElementById("ppf-curvature").value);
+    const curvature = 1 + specialization / 50;
     setData(chart, "frontier", range(0, maxA, 60).map(x => ({
       x, y: maxB * Math.pow(1 - Math.pow(x / maxA, curvature), 1 / curvature),
     })));
@@ -179,15 +254,15 @@ function initPpf() {
     document.getElementById("ppf-readout").textContent =
       `At this efficient point, producing about ${x.toFixed(0)} units of Good A requires about ${y.toFixed(0)} units of Good B. A small increase in Good A sacrifices approximately ${opportunityCostA.toFixed(2)} units of Good B.`;
   }
-  bind("ppf-x", "ppf-x-out", value => value, update);
-  bind("ppf-y", "ppf-y-out", value => value, update);
-  bind("ppf-curvature", "ppf-curvature-out", value => value.toFixed(1), update);
+  bind("ppf-x", "ppf-x-out", value => `${value} units`, update);
+  bind("ppf-y", "ppf-y-out", value => `${value} units`, update);
+  bind("ppf-curvature", "ppf-curvature-out", value => `${value}%`, update);
 }
 
 function initSurplus() {
-  const chart = createChart("surplus-chart", "Market quantity", "Price", 130);
-  addArea(chart, "consumer", "Consumer surplus", COLORS.blue);
-  addArea(chart, "producer", "Producer surplus", COLORS.green);
+  const chart = createChart("surplus-chart", "Market quantity (units)", "Price (USD per unit)", 130, 130);
+  addArea(chart, "consumer", "Consumer surplus (USD)", COLORS.blue);
+  addArea(chart, "producer", "Producer surplus (USD)", COLORS.green);
   addLine(chart, "demand", "Demand", COLORS.blue);
   addLine(chart, "supply", "Supply", COLORS.red);
   addLine(chart, "equilibrium", "Equilibrium price", COLORS.ink, { dash: [5, 4], strokeWidth: 2 });
@@ -195,33 +270,33 @@ function initSurplus() {
   addLine(chart, "eq-point", "Market equilibrium", COLORS.purple, { bullets: true, radius: 7 });
   function update() {
     const a = Number(document.getElementById("cs-demand").value);
-    const b = Number(document.getElementById("cs-demand-slope").value);
+    const b = Number(document.getElementById("cs-demand-slope").value) / 10;
     const c = Number(document.getElementById("cs-supply").value);
-    const supplySlope = Number(document.getElementById("cs-supply-slope").value);
-    const quantity = clamp((a - c) / (b + supplySlope), 0, 100);
+    const supplySlope = Number(document.getElementById("cs-supply-slope").value) / 10;
+    const quantity = clamp((a - c) / (b + supplySlope), 0, 130);
     const price = a - b * quantity;
-    const demand = lineData(x => a - b * x);
-    const supply = lineData(x => c + supplySlope * x);
+    const demand = lineData(x => a - b * x, 0, 130);
+    const supply = lineData(x => c + supplySlope * x, 0, 130);
     setData(chart, "demand", demand);
     setData(chart, "supply", supply);
     setData(chart, "consumer", range(0, quantity, 30).map(x => ({ x, upper: a - b * x, lower: price })));
     setData(chart, "producer", range(0, quantity, 30).map(x => ({ x, upper: price, lower: c + supplySlope * x })));
-    setData(chart, "equilibrium", [{ x: 0, y: price }, { x: 100, y: price }]);
+    setData(chart, "equilibrium", [{ x: 0, y: price }, { x: 130, y: price }]);
     setData(chart, "quantity", [{ x: quantity, y: 0 }, { x: quantity, y: 130 }]);
     setData(chart, "eq-point", [{ x: quantity, y: price, label: "Equilibrium" }]);
     const cs = 0.5 * quantity * (a - price);
     const ps = 0.5 * quantity * (price - c);
     document.getElementById("cs-readout").textContent =
-      `Equilibrium: Q = ${quantity.toFixed(1)}, P = ${price.toFixed(1)}. Consumer surplus ≈ ${cs.toFixed(0)}; producer surplus ≈ ${ps.toFixed(0)}.`;
+      `Equilibrium: Q = ${quantity.toFixed(1)} units and P = $${price.toFixed(2)} per unit. Consumer surplus ≈ $${cs.toFixed(2)}; producer surplus ≈ $${ps.toFixed(2)}.`;
   }
-  bind("cs-demand", "cs-demand-out", value => value, update);
-  bind("cs-demand-slope", "cs-demand-slope-out", value => value.toFixed(1), update);
-  bind("cs-supply", "cs-supply-out", value => value, update);
-  bind("cs-supply-slope", "cs-supply-slope-out", value => value.toFixed(1), update);
+  bind("cs-demand", "cs-demand-out", value => `$${value}/unit`, update);
+  bind("cs-demand-slope", "cs-demand-slope-out", value => `$${value} per 10 units`, update);
+  bind("cs-supply", "cs-supply-out", value => `$${value}/unit`, update);
+  bind("cs-supply-slope", "cs-supply-slope-out", value => `$${value} per 10 units`, update);
 }
 
 function initMarketGap() {
-  const chart = createChart("market-chart", "Quantity", "Price", 100);
+  const chart = createChart("market-chart", "Market quantity (units)", "Price (USD per unit)", 100, 130);
   addLine(chart, "demand", "Demand", COLORS.blue);
   addLine(chart, "supply", "Supply", COLORS.red);
   addLine(chart, "market-price", "Market price", COLORS.gold, { dash: [6, 4], strokeWidth: 3 });
@@ -231,14 +306,14 @@ function initMarketGap() {
   addLine(chart, "equilibrium", "Market equilibrium", COLORS.ink, { bullets: true, radius: 7 });
   function update() {
     const price = Number(document.getElementById("market-price").value);
-    const supplySlope = Number(document.getElementById("market-supply").value);
+    const supplySlope = Number(document.getElementById("market-supply").value) / 10;
     const quantityDemanded = clamp(100 - price, 0, 100);
-    const quantitySupplied = clamp(price / supplySlope, 0, 100);
+    const quantitySupplied = clamp(price / supplySlope, 0, 130);
     const equilibriumQ = 100 / (1 + supplySlope);
     const equilibriumP = 100 - equilibriumQ;
-    setData(chart, "demand", lineData(x => 100 - x));
-    setData(chart, "supply", lineData(x => supplySlope * x));
-    setData(chart, "market-price", [{ x: 0, y: price }, { x: 100, y: price }]);
+    setData(chart, "demand", lineData(x => 100 - x, 0, 100));
+    setData(chart, "supply", lineData(x => supplySlope * x, 0, 130));
+    setData(chart, "market-price", [{ x: 0, y: price }, { x: 130, y: price }]);
     setData(chart, "gap", [
       { x: Math.min(quantityDemanded, quantitySupplied), y: price },
       { x: Math.max(quantityDemanded, quantitySupplied), y: price },
@@ -249,10 +324,10 @@ function initMarketGap() {
     const gap = Math.abs(quantitySupplied - quantityDemanded);
     const state = quantitySupplied > quantityDemanded ? "Surplus" : quantityDemanded > quantitySupplied ? "Shortage" : "Equilibrium";
     document.getElementById("market-readout").textContent =
-      `${state}: at price ${price}, quantity supplied is ${quantitySupplied.toFixed(1)} and quantity demanded is ${quantityDemanded.toFixed(1)}. The quantity gap is ${gap.toFixed(1)} units.`;
+      `${state}: at a price of $${price} per unit, quantity supplied is ${quantitySupplied.toFixed(1)} units and quantity demanded is ${quantityDemanded.toFixed(1)} units. The quantity gap is ${gap.toFixed(1)} units.`;
   }
-  bind("market-price", "market-price-out", value => value, update);
-  bind("market-supply", "market-supply-out", value => value.toFixed(1), update);
+  bind("market-price", "market-price-out", value => `$${value}/unit`, update);
+  bind("market-supply", "market-supply-out", value => `$${value} per 10 units`, update);
 }
 
 function makeDemand(elasticity, quantity, scale = 100) {
@@ -260,7 +335,7 @@ function makeDemand(elasticity, quantity, scale = 100) {
 }
 
 function initElasticityChart({ chartId, elasticityId, elasticityOutputId, quantityId, quantityOutputId, readoutId, elasticity, scaleId, scaleOutputId }) {
-  const chart = createChart(chartId, "Quantity demanded", "Price", 300);
+  const chart = createChart(chartId, "Quantity demanded (units)", "Price (USD per unit)", 300);
   addLine(chart, "demand", "Demand", COLORS.blue, { strokeWidth: 4 });
   addLine(chart, "selected", "Selected price–quantity point", COLORS.purple, { bullets: true, radius: 7 });
   addLine(chart, "price-guide", "Price at selected quantity", COLORS.muted, { dash: [5, 4], strokeWidth: 2 });
@@ -277,35 +352,35 @@ function initElasticityChart({ chartId, elasticityId, elasticityOutputId, quanti
     setData(chart, "quantity-guide", [{ x: q, y: 0 }, { x: q, y: price }]);
     const revenue = q * price;
     document.getElementById(readoutId).textContent = elasticity === 1
-      ? `At Q = ${q}, P ≈ ${price.toFixed(1)} and total revenue ≈ ${revenue.toFixed(0)}. Since elasticity is exactly 1, other points on this curve have the same total revenue.`
-      : `At Q = ${q}, P ≈ ${price.toFixed(1)} and total revenue ≈ ${revenue.toFixed(0)}. |E| = ${e.toFixed(1)} means quantity responds ${e > 1 ? "more than proportionally" : "less than proportionally"} to price.`;
+      ? `At Q = ${q} units, P ≈ $${price.toFixed(2)} per unit and total revenue ≈ $${revenue.toFixed(2)}. Since elasticity is exactly 1, other points on this curve have the same total revenue.`
+      : `At Q = ${q} units, P ≈ $${price.toFixed(2)} per unit and total revenue ≈ $${revenue.toFixed(2)}. |E| = ${e.toFixed(1)} means quantity responds ${e > 1 ? "more than proportionally" : "less than proportionally"} to price.`;
   }
   if (elasticityId) bind(elasticityId, elasticityOutputId, value => value.toFixed(1), update);
-  if (scaleId) bind(scaleId, scaleOutputId, value => value, update);
-  bind(quantityId, quantityOutputId, value => value, update);
+  if (scaleId) bind(scaleId, scaleOutputId, value => `$${value}/unit at 50 units`, update);
+  bind(quantityId, quantityOutputId, value => `${value} units`, update);
 }
 
 function initDiseconomies() {
-  const chart = createChart("diseconomies-chart", "Firm output", "Long-run average cost", 100);
+  const chart = createChart("diseconomies-chart", "Firm output (units)", "Long-run average cost (USD per unit)", 100);
   addLine(chart, "cost", "Long-run average cost", COLORS.green, { strokeWidth: 4 });
   addLine(chart, "threshold", "Minimum-cost scale", COLORS.gold, { dash: [5, 4], strokeWidth: 2 });
   addLine(chart, "minimum", "Lowest average cost", COLORS.gold, { bullets: true, radius: 7 });
   function update() {
     const mes = Number(document.getElementById("diseconomies-mes").value);
-    const strength = Number(document.getElementById("diseconomies-strength").value);
-    const cost = x => 28 + 0.005 * Math.pow(Math.max(0, mes - x), 2) + strength * 0.004 * Math.pow(Math.max(0, x - mes), 2);
+    const costRise = Number(document.getElementById("diseconomies-strength").value);
+    const cost = x => 28 + 0.005 * Math.pow(Math.max(0, mes - x), 2) + costRise * 0.01 * Math.pow(Math.max(0, x - mes), 2);
     setData(chart, "cost", lineData(cost));
     setData(chart, "threshold", [{ x: mes, y: 0 }, { x: mes, y: 100 }]);
     setData(chart, "minimum", [{ x: mes, y: cost(mes), label: "Lowest-cost scale" }]);
     document.getElementById("diseconomies-readout").textContent =
-      `After output ${mes}, average cost rises. Higher diseconomies intensity makes costs climb faster as the firm expands beyond this scale.`;
+      `The lowest average cost occurs at ${mes} units of output. At 10 units above this scale, average cost is $${costRise.toFixed(2)} per unit higher; the curve rises faster farther beyond this point.`;
   }
-  bind("diseconomies-mes", "diseconomies-mes-out", value => value, update);
-  bind("diseconomies-strength", "diseconomies-strength-out", value => value.toFixed(1), update);
+  bind("diseconomies-mes", "diseconomies-mes-out", value => `${value} units`, update);
+  bind("diseconomies-strength", "diseconomies-strength-out", value => `$${value.toFixed(1)}/unit`, update);
 }
 
 function initMes() {
-  const chart = createChart("mes-chart", "Firm output", "Long-run average total cost", 100);
+  const chart = createChart("mes-chart", "Firm output (units)", "Long-run average total cost (USD per unit)", 100);
   addLine(chart, "cost", "Long-run average total cost", COLORS.green, { strokeWidth: 4 });
   addLine(chart, "mes-guides", "MES guide", COLORS.gold, { dash: [5, 4], strokeWidth: 2 });
   addLine(chart, "minimum", "Minimum efficient scale", COLORS.purple, { bullets: true, radius: 7 });
@@ -317,14 +392,14 @@ function initMes() {
     setData(chart, "mes-guides", [{ x: quantity, y: 0 }, { x: quantity, y: 100 }]);
     setData(chart, "minimum", [{ x: quantity, y: floor, label: "MES" }]);
     document.getElementById("mes-readout").textContent =
-      `Minimum efficient scale is ${quantity} units, where long-run average total cost reaches ${floor}. Beyond this point, this stylized curve begins to rise because it models diseconomies of scale.`;
+      `Minimum efficient scale is ${quantity} units, where long-run average total cost reaches $${floor} per unit. Beyond this point, this stylized curve begins to rise because it models diseconomies of scale.`;
   }
-  bind("mes-quantity", "mes-quantity-out", value => value, update);
-  bind("mes-floor", "mes-floor-out", value => value, update);
+  bind("mes-quantity", "mes-quantity-out", value => `${value} units`, update);
+  bind("mes-floor", "mes-floor-out", value => `$${value}/unit`, update);
 }
 
 function initMrpl() {
-  const chart = createChart("mrpl-chart", "Labor hired", "Wage / MRPL", 100);
+  const chart = createChart("mrpl-chart", "Workers hired (workers)", "MRPL / wage (USD per hour)", 100);
   addLine(chart, "mrpl", "Marginal revenue product of labor", COLORS.blue, { strokeWidth: 4 });
   addLine(chart, "wage", "Wage (marginal factor cost)", COLORS.red, { dash: [6, 4], strokeWidth: 3 });
   addLine(chart, "hire", "Profit-maximizing labor", COLORS.green, { bullets: true, radius: 7 });
@@ -344,14 +419,15 @@ function initMrpl() {
       ? [{ x: hiring, y: wage, label: `Hire ≈ ${hiring.toFixed(0)}` }]
       : []);
     document.getElementById("mrpl-readout").textContent = wage > mrpl(0)
-      ? `No labor is demanded at wage ${wage}: MRPL is below the wage for every worker.`
-      : `Hire approximately ${hiring.toFixed(0)} workers, where MRPL ≈ wage (${wage}). Hiring another worker would cost more than the revenue they add.`;
+      ? `No workers are hired at a wage of $${wage} per hour: MRPL is below the wage for every worker.`
+      : `Hire approximately ${hiring.toFixed(0)} workers, where MRPL ≈ the wage of $${wage} per hour. Hiring another worker would cost more than the revenue they add.`;
   }
-  bind("mrpl-productivity", "mrpl-productivity-out", value => value, update);
-  bind("mrpl-price", "mrpl-price-out", value => value.toFixed(1), update);
-  bind("mrpl-wage", "mrpl-wage-out", value => value, update);
+  bind("mrpl-productivity", "mrpl-productivity-out", value => `${value} units/hour`, update);
+  bind("mrpl-price", "mrpl-price-out", value => `$${value.toFixed(1)}/unit`, update);
+  bind("mrpl-wage", "mrpl-wage-out", value => `$${value}/hour`, update);
 }
 
+initBudget();
 initPpf();
 initSurplus();
 initMarketGap();
