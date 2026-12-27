@@ -654,6 +654,21 @@ Lorenz curve:: A graph comparing the cumulative share of a population (x-axis, f
 
 Gini coefficient:: A summary measure of inequality between 0 and 1 (or 0 and 100). Zero represents perfect equality and one represents maximal inequality in the idealized measure. It summarizes a distribution but does not show where in the distribution inequality occurs.
 
+++++
+<section class="graph-card" aria-labelledby="lorenz-graph-title">
+  <h3 id="lorenz-graph-title">Explore the Lorenz curve and Gini coefficient</h3>
+  <p class="graph-description">Compare the modeled income distribution with perfect equality. Increase the inequality parameter to bend the Lorenz curve farther from the equality line and raise the Gini coefficient.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="lorenz-chart" role="img" aria-label="Lorenz curve compared with the line of perfect equality"></div></div>
+    <div class="controls">
+      <div class="control"><label for="lorenz-inequality">Inequality parameter <output id="lorenz-inequality-out"></output></label><input id="lorenz-inequality" type="range" min="1" max="5" step="0.1" value="2.5"></div>
+      <div class="readout" id="lorenz-readout" aria-live="polite"></div>
+      <p class="parameter-guide">This illustrative model uses a simple curve: cumulative income share = (cumulative population share)<sup>parameter</sup>. A parameter of 1 is perfect equality; larger values represent greater inequality. The Gini coefficient is calculated from the area between the displayed curve and equality line; it is not an estimate for a real population.</p>
+    </div>
+  </div>
+</section>
+++++
+
 == Macroeconomics
 
 This section is reserved for macroeconomics concepts. The current notes do not yet define macroeconomic terms.
