@@ -1,5 +1,7 @@
 = Welcome!
 
+xref:graphs.html[Interactive economics graphs]
+
 .Topics
 
-* xref:economics.adoc[]
+* xref:economics-table.adoc[]

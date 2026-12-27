@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Interactive Economics Graphs</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #5d6b82;
+      --paper: #f4f7fb;
+      --card: #fff;
+      --blue: #2563eb;
+      --red: #dc4c4c;
+      --green: #059669;
+      --gold: #ca8a04;
+      --line: #dce4ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      padding: 30px max(20px, calc((100% - 1200px) / 2));
+      color: #fff;
+      background: linear-gradient(115deg, #14213d, #1e3a6b);
+    }
+    header a { color: #c7dcff; }
+    h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 44px); letter-spacing: -.03em; }
+    header p { max-width: 780px; margin: 0; color: #d8e2f1; line-height: 1.6; }
+    main { max-width: 1200px; margin: auto; padding: 28px 20px 64px; display: grid; gap: 24px; }
+    .graph-card {
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 26px rgba(23, 32, 51, .06);
+    }
+    .graph-card h2 { margin: 0; padding: 21px 24px 8px; font-size: 21px; letter-spacing: -.01em; }
+    .graph-description { margin: 0; padding: 0 24px 16px; color: var(--muted); line-height: 1.55; }
+    .graph-body { display: grid; grid-template-columns: minmax(0, 1fr) 265px; align-items: stretch; }
+    .chart { min-width: 0; min-height: 385px; padding: 4px 14px 18px; }
+    .chart-canvas { width: 100%; height: 360px; }
+    .controls { padding: 12px 20px 20px; border-left: 1px solid var(--line); }
+    .control { margin: 11px 0 16px; }
+    label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+    output { color: var(--blue); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; margin: 9px 0 0; accent-color: var(--blue); }
+    .readout {
+      margin-top: 14px;
+      padding: 12px;
+      color: #153b7a;
+      background: #edf4ff;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .parameter-guide { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    @media (max-width: 820px) {
+      .graph-body { grid-template-columns: 1fr; }
+      .chart { min-height: 340px; }
+      .chart-canvas { height: 330px; }
+      .controls { border-top: 1px solid var(--line); border-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">&larr; Quick Econ notes</a>
+    <h1>Interactive Economics Graphs</h1>
+    <p>Explore core microeconomics models by changing one idea at a time. Follow the curve, equilibrium, or shaded region as you adjust each parameter. These are simplified teaching models, not forecasts.</p>
+  </header>
+  <main>
+    <section class="graph-card">
+      <h2>1. Production Possibilities Frontier</h2>
+      <p class="graph-description">The frontier shows the maximum combinations of two goods possible with current resources and technology. Points on the curve are productively efficient; points inside are feasible but inefficient; points outside are currently unattainable.</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="ppf-chart" role="img" aria-label="Production possibilities frontier with efficient, inefficient, and unattainable combinations"></div></div>
+        <div class="controls">
+          <div class="control"><label for="ppf-x">Good A maximum <output id="ppf-x-out"></output></label><input id="ppf-x" type="range" min="40" max="100" value="80"></div>
+          <div class="control"><label for="ppf-y">Good B maximum <output id="ppf-y-out"></output></label><input id="ppf-y" type="range" min="40" max="100" value="70"></div>
+          <div class="control"><label for="ppf-curvature">Opportunity-cost curvature <output id="ppf-curvature-out"></output></label><input id="ppf-curvature" type="range" min="1" max="3" step="0.1" value="1.5"></div>
+          <div class="readout" id="ppf-readout" aria-live="polite"></div>
+          <p class="parameter-guide">Each maximum moves one endpoint of the frontier. More curvature means the opportunity cost of producing additional Good A grows more quickly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="graph-card">
+      <h2>2. Consumer &amp; Producer Surplus</h2>
+      <p class="graph-description">Demand and supply meet at the competitive equilibrium. The blue area is consumer surplus: buyers' willingness to pay above the market price. The green area is producer surplus: the market price above sellers' minimum acceptable price.</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="surplus-chart" role="img" aria-label="Supply and demand equilibrium with consumer and producer surplus shaded"></div></div>
+        <div class="controls">
+          <div class="control"><label for="cs-demand">Demand intercept <output id="cs-demand-out"></output></label><input id="cs-demand" type="range" min="60" max="120" value="100"></div>
+          <div class="control"><label for="cs-demand-slope">Demand slope <output id="cs-demand-slope-out"></output></label><input id="cs-demand-slope" type="range" min="0.6" max="2.4" step="0.1" value="1.4"></div>
+          <div class="control"><label for="cs-supply">Supply intercept <output id="cs-supply-out"></output></label><input id="cs-supply" type="range" min="5" max="45" value="20"></div>
+          <div class="readout" id="cs-readout" aria-live="polite"></div>
+          <p class="parameter-guide">A higher demand intercept raises willingness to pay. A steeper demand curve means willingness to pay falls faster as quantity rises. A higher supply intercept raises sellers' costs and shifts supply upward.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="graph-card">
+      <h2>3. Market Surplus &amp; Shortage</h2>
+      <p class="graph-description">The horizontal price line shows a market price away from equilibrium. At a price above equilibrium, quantity supplied exceeds quantity demanded (surplus). Below equilibrium, quantity demanded exceeds quantity supplied (shortage).</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="market-chart" role="img" aria-label="Market price line showing the quantity gap between supply and demand"></div></div>
+        <div class="controls">
+          <div class="control"><label for="market-price">Market price <output id="market-price-out"></output></label><input id="market-price" type="range" min="10" max="90" value="40"></div>
+          <div class="control"><label for="market-supply">Supply slope <output id="market-supply-out"></output></label><input id="market-supply" type="range" min="0.8" max="3.5" step="0.1" value="2"></div>
+          <div class="readout" id="market-readout" aria-live="polite"></div>
+          <p class="parameter-guide">Price moves the horizontal line, changing the quantities buyers and sellers choose. A steeper supply curve means sellers increase quantity less in response to a given price rise.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="graph-card">
+      <h2>4. Elastic Demand</h2>
+      <p class="graph-description">Elastic demand means buyers change quantity proportionally more than price changes. The relatively flat curve illustrates that a small price change can trigger a larger percentage change in quantity.</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="elastic-chart" role="img" aria-label="Relatively flat elastic demand curve and selected market point"></div></div>
+        <div class="controls">
+          <div class="control"><label for="elasticity-elastic">Elasticity magnitude <output id="elasticity-elastic-out"></output></label><input id="elasticity-elastic" type="range" min="1.1" max="3" step="0.1" value="2"></div>
+          <div class="control"><label for="elastic-q">Quantity point <output id="elastic-q-out"></output></label><input id="elastic-q" type="range" min="40" max="80" value="50"></div>
+          <div class="readout" id="elastic-readout" aria-live="polite"></div>
+          <p class="parameter-guide">Increase the elasticity magnitude above 1 to make the curve flatter. The selected quantity moves the highlighted point along that demand curve.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="graph-card">
+      <h2>5. Unit Elastic Demand</h2>
+      <p class="graph-description">At unit elasticity, the percentage change in quantity exactly matches the percentage change in price. Along this constant-elasticity demand curve, total revenue (price × quantity) remains the same at every point.</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="unit-elastic-chart" role="img" aria-label="Unit elastic demand curve with equal total revenue at selected quantities"></div></div>
+        <div class="controls">
+          <div class="control"><label for="unit-scale">Demand scale <output id="unit-scale-out"></output></label><input id="unit-scale" type="range" min="70" max="130" value="100"></div>
+          <div class="control"><label for="unit-q">Quantity point <output id="unit-q-out"></output></label><input id="unit-q" type="range" min="40" max="80" value="50"></div>
+          <div class="readout" id="unit-readout" aria-live="polite"></div>
+          <p class="parameter-guide">Demand scale shifts the curve and changes total revenue consistently across its points. Moving quantity selects another price–quantity combination on the same unit-elastic curve.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="graph-card">
+      <h2>6. Inelastic Demand</h2>
+      <p class="graph-description">Inelastic demand means buyers change quantity proportionally less than price changes. The relatively steep curve shows that quantity demanded is less responsive to price.</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="inelastic-chart" role="img" aria-label="Relatively steep inelastic demand curve and selected market point"></div></div>
+        <div class="controls">
+          <div class="control"><label for="elasticity-inelastic">Elasticity magnitude <output id="elasticity-inelastic-out"></output></label><input id="elasticity-inelastic" type="range" min="0.3" max="0.9" step="0.1" value="0.6"></div>
+          <div class="control"><label for="inelastic-q">Quantity point <output id="inelastic-q-out"></output></label><input id="inelastic-q" type="range" min="40" max="80" value="50"></div>
+          <div class="readout" id="inelastic-readout" aria-live="polite"></div>
+          <p class="parameter-guide">Lower the elasticity magnitude toward 0 to make quantity less responsive to price. The selected quantity moves the highlighted point along the curve.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="graph-card">
+      <h2>7. Diseconomies of Scale</h2>
+      <p class="graph-description">The long-run average cost curve falls as the firm benefits from scale, reaches its lowest-cost scale, then rises as coordination and management costs increasingly outweigh scale benefits.</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="diseconomies-chart" role="img" aria-label="Long-run average cost curve highlighting rising costs after minimum efficient scale"></div></div>
+        <div class="controls">
+          <div class="control"><label for="diseconomies-mes">Minimum-cost scale <output id="diseconomies-mes-out"></output></label><input id="diseconomies-mes" type="range" min="25" max="70" value="42"></div>
+          <div class="control"><label for="diseconomies-strength">Diseconomies intensity <output id="diseconomies-strength-out"></output></label><input id="diseconomies-strength" type="range" min="0.5" max="2.5" step="0.1" value="1.5"></div>
+          <div class="readout" id="diseconomies-readout" aria-live="polite"></div>
+          <p class="parameter-guide">Minimum-cost scale moves the bottom of the curve left or right. Diseconomies intensity changes how quickly average cost rises once output expands beyond that scale.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="graph-card">
+      <h2>8. Minimum Efficient Scale (MES)</h2>
+      <p class="graph-description">MES is the smallest output where long-run average total cost is minimized. It marks the scale at which the firm has captured the available economies of scale; producing further does not lower average cost.</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="mes-chart" role="img" aria-label="Long-run average total cost curve with minimum efficient scale marked"></div></div>
+        <div class="controls">
+          <div class="control"><label for="mes-quantity">MES quantity <output id="mes-quantity-out"></output></label><input id="mes-quantity" type="range" min="25" max="75" value="50"></div>
+          <div class="control"><label for="mes-floor">Minimum average cost <output id="mes-floor-out"></output></label><input id="mes-floor" type="range" min="20" max="50" value="30"></div>
+          <div class="readout" id="mes-readout" aria-live="polite"></div>
+          <p class="parameter-guide">MES quantity moves the minimum point across the output axis. Minimum average cost moves the curve vertically without changing the quantity at which the minimum occurs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="graph-card">
+      <h2>9. Marginal Revenue Product of Labor</h2>
+      <p class="graph-description">MRPL is the additional revenue generated by one more worker. With diminishing marginal product, the curve slopes downward. A firm hires labor until the value of the last worker's contribution equals the wage.</p>
+      <div class="graph-body">
+        <div class="chart"><div class="chart-canvas" id="mrpl-chart" role="img" aria-label="Downward-sloping marginal revenue product of labor and wage hiring threshold"></div></div>
+        <div class="controls">
+          <div class="control"><label for="mrpl-productivity">Productivity <output id="mrpl-productivity-out"></output></label><input id="mrpl-productivity" type="range" min="5" max="20" value="12"></div>
+          <div class="control"><label for="mrpl-price">Output price <output id="mrpl-price-out"></output></label><input id="mrpl-price" type="range" min="1" max="5" step="0.1" value="3"></div>
+          <div class="control"><label for="mrpl-wage">Wage <output id="mrpl-wage-out"></output></label><input id="mrpl-wage" type="range" min="5" max="50" value="25"></div>
+          <div class="readout" id="mrpl-readout" aria-live="polite"></div>
+          <p class="parameter-guide">Higher productivity or output price shifts MRPL up and raises labor demand. A higher wage moves the hiring threshold left; if wage is above every worker's MRPL, the firm hires none.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/graphs.js"></script>
+</body>
+</html>

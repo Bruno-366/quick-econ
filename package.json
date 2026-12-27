@@ -1,0 +1,13 @@
+{
+  "name": "quick-econ",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/graphs.js --bundle --format=iife --target=es2020 --minify --outfile=assets/graphs.js"
+  },
+  "dependencies": {
+    "@amcharts/amcharts5": "5.26.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
