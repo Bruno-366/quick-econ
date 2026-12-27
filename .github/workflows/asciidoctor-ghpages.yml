@@ -56,3 +56,4 @@ jobs:
           # but just using the asciidoctor-revealjs command.
           # In order to generate only the slides.html instead of the regular html files, set this config to true.
           slides_skip_asciidoctor_build: false
+          post_build: git add -f assets/graphs.js
