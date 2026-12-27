@@ -103,8 +103,9 @@
           <div class="control"><label for="cs-demand">Demand intercept <output id="cs-demand-out"></output></label><input id="cs-demand" type="range" min="60" max="120" value="100"></div>
           <div class="control"><label for="cs-demand-slope">Demand slope <output id="cs-demand-slope-out"></output></label><input id="cs-demand-slope" type="range" min="0.6" max="2.4" step="0.1" value="1.4"></div>
           <div class="control"><label for="cs-supply">Supply intercept <output id="cs-supply-out"></output></label><input id="cs-supply" type="range" min="5" max="45" value="20"></div>
+          <div class="control"><label for="cs-supply-slope">Supply slope <output id="cs-supply-slope-out"></output></label><input id="cs-supply-slope" type="range" min="0.4" max="1.4" step="0.1" value="0.7"></div>
           <div class="readout" id="cs-readout" aria-live="polite"></div>
-          <p class="parameter-guide">A higher demand intercept raises willingness to pay. A steeper demand curve means willingness to pay falls faster as quantity rises. A higher supply intercept raises sellers' costs and shifts supply upward.</p>
+          <p class="parameter-guide">Demand and supply slopes describe price responsiveness. A higher supply intercept or slope raises the market price for a given quantity.</p>
         </div>
       </div>
     </section>
@@ -166,12 +167,12 @@
     </section>
 
     <section class="graph-card">
-      <h2>7. Diseconomies of Scale</h2>
+      <h2>7. Economies and Diseconomies of Scale</h2>
       <p class="graph-description">The long-run average cost curve falls as the firm benefits from scale, reaches its lowest-cost scale, then rises as coordination and management costs increasingly outweigh scale benefits.</p>
       <div class="graph-body">
         <div class="chart"><div class="chart-canvas" id="diseconomies-chart" role="img" aria-label="Long-run average cost curve highlighting rising costs after minimum efficient scale"></div></div>
         <div class="controls">
-          <div class="control"><label for="diseconomies-mes">Minimum-cost scale <output id="diseconomies-mes-out"></output></label><input id="diseconomies-mes" type="range" min="25" max="70" value="42"></div>
+          <div class="control"><label for="diseconomies-mes">Minimum-cost scale (MES) <output id="diseconomies-mes-out"></output></label><input id="diseconomies-mes" type="range" min="25" max="70" value="42"></div>
           <div class="control"><label for="diseconomies-strength">Diseconomies intensity <output id="diseconomies-strength-out"></output></label><input id="diseconomies-strength" type="range" min="0.5" max="2.5" step="0.1" value="1.5"></div>
           <div class="readout" id="diseconomies-readout" aria-live="polite"></div>
           <p class="parameter-guide">Minimum-cost scale moves the bottom of the curve left or right. Diseconomies intensity changes how quickly average cost rises once output expands beyond that scale.</p>
