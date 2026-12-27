@@ -22,6 +22,14 @@ jobs:
     steps:
     # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
     - uses: actions/checkout@v2
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+
+    - name: Build interactive graphs
+      run: npm ci && npm run build
       
     - name: asciidoctor-ghpages
       # You may pin to the exact commit or the version.
