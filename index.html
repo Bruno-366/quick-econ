@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<link rel="icon" type="image/svg" href="assets/favicon.svg">
+<title>Quick Economics: Concepts and Interactive Models</title>
+<style>
+:root {
+  --paper: #f7f9fc;
+  --surface: #ffffff;
+  --surface-muted: #edf4ff;
+  --ink: #172033;
+  --muted: #5d6b82;
+  --line: #dce4ef;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --shadow: 0 10px 30px rgba(23, 32, 51, .07);
+  --radius: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(37, 99, 235, .055), transparent 28rem),
+    var(--paper);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.68;
+}
+
+#header,
+#content,
+#footnotes,
+#footer {
+  max-width: 1160px;
+}
+
+#header {
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem 1.25rem;
+}
+
+#header h1 {
+  max-width: 900px;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+#header .details {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+#toc {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 1.75rem 1.25rem;
+  background: rgba(255, 255, 255, .96);
+  border-right: 1px solid var(--line);
+  font-size: .88rem;
+  backdrop-filter: blur(12px);
+}
+
+#toc.toc2 {
+  border-right: 1px solid var(--line);
+}
+
+#toc a {
+  color: #4c5b72;
+  text-decoration: none;
+}
+
+#toc a:hover,
+#toc a:focus {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#toc #toctitle {
+  margin: 0 0 .75rem;
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#toc ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+#toc > ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+#toc li {
+  margin: .28rem 0;
+  line-height: 1.35;
+}
+
+body.toc2 #header,
+body.toc2 #content,
+body.toc2 #footnotes,
+body.toc2 #footer {
+  max-width: 1120px;
+  margin-left: 260px;
+  margin-right: auto;
+}
+
+#content {
+  padding: 1.25rem 2.5rem 4rem;
+}
+
+#content > .sect1,
+#content > .paragraph,
+#content > .dlist,
+#content > .ulist,
+#content > .olist,
+#content > .listingblock,
+#content > .stemblock,
+#content > .admonitionblock {
+  max-width: 980px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.sect1 + .sect1 {
+  margin-top: 4.25rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.sect1 > h2,
+.sect1 > h3,
+.sect1 > h4 {
+  scroll-margin-top: 1.5rem;
+}
+
+.sect1 > h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+
+.sect1 > h2::before {
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin-bottom: .8rem;
+  background: var(--accent);
+  border-radius: 999px;
+  content: "";
+}
+
+.sect2 {
+  margin-top: 2rem;
+}
+
+.sect2 > h3 {
+  color: #263650;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  letter-spacing: -.012em;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+#content a {
+  color: var(--accent-dark);
+  text-decoration-thickness: .08em;
+  text-underline-offset: 3px;
+}
+
+.dlist {
+  margin: 1.5rem 0;
+}
+
+.dlist > dl {
+  margin: 0;
+  padding: 0;
+}
+
+.dlist > dl > dt {
+  margin-top: 1.35rem;
+  color: #24324a;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.dlist > dl > dd {
+  margin: .15rem 0 0 1.25rem;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid rgba(220, 228, 239, .75);
+}
+
+.dlist > dl > dd:last-child {
+  border-bottom: 0;
+}
+
+.stemblock {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(23, 32, 51, .035);
+}
+
+.listingblock,
+.literalblock,
+.exampleblock,
+.admonitionblock {
+  margin: 1.25rem 0;
+}
+
+.listingblock pre,
+.literalblock pre,
+.exampleblock .content {
+  border-radius: 12px;
+}
+
+.admonitionblock {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.admonitionblock td.icon {
+  background: var(--accent-soft);
+}
+
+.admonitionblock td.content {
+  padding: .9rem 1.1rem;
+  border-left: 1px solid var(--line);
+}
+
+.guide-intro {
+  max-width: 980px;
+  margin: 1.5rem auto 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #edf4ff, #f7faff);
+  border: 1px solid #cadcff;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+
+.guide-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.graph-card {
+  margin: 1.5rem 0 2rem;
+  overflow: hidden;
+  color: #172033;
+  background: #fff;
+  border: 1px solid #dce4ef;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(23, 32, 51, .06);
+}
+
+.graph-card h3 {
+  margin: 0;
+  padding: 1.25rem 1.5rem .5rem;
+  font-size: 1.25rem;
+}
+
+.graph-card h4 {
+  margin: 1rem 0 .5rem;
+  font-size: 1rem;
+}
+
+.graph-description {
+  margin: 0;
+  padding: 0 1.5rem 1rem;
+  color: #5d6b82;
+  line-height: 1.55;
+}
+
+.graph-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 265px;
+  align-items: stretch;
+}
+
+.graph-body > div:not(.chart) {
+  min-width: 0;
+}
+
+.chart {
+  min-width: 0;
+  min-height: 385px;
+  padding: 4px 14px 18px;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 360px;
+}
+
+.controls {
+  padding: 12px 20px 20px;
+  border-left: 1px solid #dce4ef;
+}
+
+.control {
+  margin: 11px 0 16px;
+}
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.control output {
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+}
+
+.control input[type="range"] {
+  width: 100%;
+  margin: 9px 0 0;
+  accent-color: #2563eb;
+}
+
+.control input[type="range"]:focus-visible,
+#toc a:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .24);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.readout {
+  margin-top: 14px;
+  padding: 12px;
+  color: #153b7a;
+  background: #edf4ff;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.parameter-guide {
+  margin: 14px 0 0;
+  color: #5d6b82;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.elasticity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.elasticity-panel {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #dce4ef;
+  border-radius: 12px;
+}
+
+.elasticity-panel h4 {
+  margin-top: 0;
+}
+
+.elasticity-panel .chart-canvas {
+  height: 300px;
+}
+
+.elasticity-panel .control label {
+  display: block;
+}
+
+.elasticity-panel .control output {
+  float: right;
+}
+
+.scale-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.scale-grid > div {
+  min-width: 0;
+}
+
+.scale-grid .chart {
+  min-height: 340px;
+  padding: 0;
+}
+
+.scale-grid .chart-canvas {
+  height: 320px;
+}
+
+#footnotes {
+  margin: 2rem auto;
+  padding: 0 2.5rem;
+  color: var(--muted);
+}
+
+#footer {
+  margin: 0 auto;
+  padding: 1.5rem 2.5rem 3rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1000px) {
+  .elasticity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  #header,
+  #content {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  #header {
+    padding-top: 2rem;
+  }
+
+  #toc {
+    position: static;
+    width: auto;
+    height: auto;
+    max-height: 42vh;
+    overflow-y: auto;
+    padding: 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  body.toc2 #header,
+  body.toc2 #content,
+  body.toc2 #footnotes,
+  body.toc2 #footer {
+    max-width: 100%;
+    margin-left: auto;
+  }
+
+  #header h1 {
+    font-size: clamp(2.15rem, 11vw, 3.25rem);
+  }
+
+  .graph-body {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-body > .controls {
+    border-top: 1px solid #dce4ef;
+    border-left: 0;
+  }
+
+  .scale-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart {
+    min-height: 340px;
+  }
+
+  .chart-canvas {
+    height: 330px;
+  }
+}
+
+@media (max-width: 520px) {
+  #header,
+  #content,
+  #footnotes,
+  #footer {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .sect1 + .sect1 {
+    margin-top: 3rem;
+  }
+
+  .graph-card h3,
+  .graph-description {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .chart {
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  .controls {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .elasticity-grid,
+  .scale-grid {
+    gap: .75rem;
+    padding-right: .75rem;
+    padding-left: .75rem;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  #toc {
+    position: static;
+    width: auto;
+    height: auto;
+    border: 0;
+  }
+
+  body.toc2 #header,
+  body.toc2 #content,
+  body.toc2 #footnotes,
+  body.toc2 #footer {
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .graph-card,
+  .stemblock,
+  .admonitionblock {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+</style>
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>Quick Economics: Concepts and Interactive Models</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_choice_scarcity_and_trade_offs">1. Choice, Scarcity, and Trade-offs</a></li>
+<li><a href="#government-intervention">2. Markets, Equilibrium, and Policy</a>
+<ul class="sectlevel2">
+<li><a href="#international-trade">2.1. Trade Across Borders</a></li>
+</ul>
+</li>
+<li><a href="#price-elasticity">3. Elasticity and Total Revenue</a></li>
+<li><a href="#_production_productivity_and_costs">4. Production, Productivity, and Costs</a>
+<ul class="sectlevel2">
+<li><a href="#product-function">4.1. The Product Function</a></li>
+<li><a href="#short-run-production-costs">4.2. Short-run Production Costs</a></li>
+<li><a href="#long-run-production-costs">4.3. Long-run Production Costs and Scale</a></li>
+</ul>
+</li>
+<li><a href="#_firms_market_structure_and_profit">5. Firms, Market Structure, and Profit</a></li>
+<li><a href="#_strategic_behavior">6. Strategic Behavior</a>
+<ul class="sectlevel2">
+<li><a href="#game-theory-of-cartels">6.1. Game Theory of Cartels</a></li>
+</ul>
+</li>
+<li><a href="#factor-markets">7. Labor and Factor Markets</a></li>
+<li><a href="#_externalities_social_efficiency_and_public_goods">8. Externalities, Social Efficiency, and Public Goods</a></li>
+<li><a href="#_inequality">9. Inequality</a></li>
+<li><a href="#_macroeconomics">10. Macroeconomics</a></li>
+<li><a href="#_interactive_models_assumptions_and_limits">11. Interactive Models: Assumptions and Limits</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="guide-intro">
+<p>This guide moves from individual choices to markets, firms, factor markets, and social outcomes. Each concept is defined in plain language; equations show how economists summarize the idea. Interactive models sit beside the concepts they illustrate. They are simplified teaching models, not forecasts.</p>
+<p><strong>Suggested route:</strong> choice and scarcity → markets → elasticity → production and costs → firms and strategy → labor markets → social outcomes.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_choice_scarcity_and_trade_offs">1. Choice, Scarcity, and Trade-offs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Economics begins with scarcity: time, resources, and income are limited, so choosing more of one thing generally means giving up something else.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Opportunity cost</dt>
+<dd>
+<p>The value of the best alternative forgone when making a choice. For two goods, the opportunity cost of X is:</p>
+<div class="stemblock">
+<div class="content">
+\[OC_X = \frac{\Delta Y_{\text{forgone}}}{\Delta X}\]
+</div>
+</div>
+<div class="paragraph">
+<p>If producing one more X requires giving up three Y, that extra X costs three Y.</p>
+</div>
+</dd>
+<dt class="hdlist1">Absolute advantage</dt>
+<dd>
+<p>The ability to produce more output from the same resources, or the same output with fewer resources, than another producer.</p>
+</dd>
+<dt class="hdlist1">Comparative advantage</dt>
+<dd>
+<p>The ability to produce a good at a lower opportunity cost than another producer. Specialization and trade can benefit both sides when each specializes in goods where it has comparative advantage.</p>
+</dd>
+<dt class="hdlist1">Budget constraints</dt>
+<dd>
+<p>The combinations of goods a consumer can afford with a fixed budget. For two goods:</p>
+<div class="stemblock">
+<div class="content">
+\[B = P_x Q_x + P_y Q_y\]
+</div>
+</div>
+<div class="paragraph">
+<p>where B is the budget, P is the price per unit, and Q is the quantity purchased. Time can also be treated as a limited budget.</p>
+</div>
+</dd>
+</dl>
+</div>
+<section class="graph-card" aria-labelledby="budget-graph-title">
+  <h3 id="budget-graph-title">Explore a consumer’s budget constraint</h3>
+  <p class="graph-description">The line shows combinations that use the full budget. Points below the line are affordable; points above it cost more than the budget. Adjust prices to see how the trade-off changes.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="budget-chart" role="img" aria-label="Budget constraint with the affordable region, axis intercepts, and a selected bundle"></div></div>
+    <div class="controls">
+      <div class="control"><label for="budget-amount">Consumer budget (USD) <output id="budget-amount-out"></output></label><input id="budget-amount" type="range" min="100" max="300" step="10" value="200"></div>
+      <div class="control"><label for="budget-price-x">Price of Good X (USD per unit) <output id="budget-price-x-out"></output></label><input id="budget-price-x" type="range" min="2" max="10" step="1" value="4"></div>
+      <div class="control"><label for="budget-price-y">Price of Good Y (USD per unit) <output id="budget-price-y-out"></output></label><input id="budget-price-y" type="range" min="2" max="10" step="1" value="5"></div>
+      <div class="control"><label for="budget-quantity-x">Chosen Good X (units) <output id="budget-quantity-x-out"></output></label><input id="budget-quantity-x" type="range" min="0" max="100" step="1" value="20"></div>
+      <div class="control"><label for="budget-quantity-y">Chosen Good Y (units) <output id="budget-quantity-y-out"></output></label><input id="budget-quantity-y" type="range" min="0" max="100" step="1" value="20"></div>
+      <div class="readout" id="budget-readout" aria-live="polite"></div>
+      <p class="parameter-guide">The budget line’s intercepts show the most of either good the consumer could buy if they spent the entire budget on it. The selected bundle is affordable when its total cost does not exceed the budget.</p>
+    </div>
+  </div>
+</section>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Relative price</dt>
+<dd>
+<p>The price of one good measured in units of another good. For example:</p>
+<div class="stemblock">
+<div class="content">
+\[\frac{P_x}{P_y}\]
+</div>
+</div>
+<div class="paragraph">
+<p>tells how many units of Y have the same market value as one unit of X.</p>
+</div>
+</dd>
+<dt class="hdlist1">Marginal analysis</dt>
+<dd>
+<p>Comparing the additional benefit and additional cost of a small change in an action. A decision-maker should continue an activity while its marginal benefit is at least as large as its marginal cost.</p>
+</dd>
+<dt class="hdlist1">Marginal benefit (MB)</dt>
+<dd>
+<p>The additional benefit from consuming or producing one more unit.</p>
+</dd>
+<dt class="hdlist1">Marginal cost (MC)</dt>
+<dd>
+<p>The additional cost of one more unit. In discrete data:</p>
+<div class="stemblock">
+<div class="content">
+\[MC = \frac{\Delta TC}{\Delta Q}\]
+</div>
+</div>
+<div class="paragraph">
+<p>For a smooth cost curve, it is the slope of total cost.</p>
+</div>
+</dd>
+<dt class="hdlist1">Production possibilities frontier (PPF)</dt>
+<dd>
+<p>The maximum combinations of two goods an economy can produce with its current resources and technology. A point on the frontier is productively efficient; a point inside is feasible but leaves some resources underused; a point outside is unattainable with current resources and technology.</p>
+</dd>
+<dt class="hdlist1">Productive efficiency</dt>
+<dd>
+<p>Producing on the PPF, so that increasing production of one good requires giving up some of another. It does not by itself tell us which mix of goods society should choose.</p>
+</dd>
+</dl>
+</div>
+<section class="graph-card" aria-labelledby="ppf-graph-title">
+  <h3 id="ppf-graph-title">Explore the production possibilities frontier</h3>
+  <p class="graph-description">Change each good’s maximum output and the share of resources suited to Good A. Notice how specialization shapes the trade-off between the two goods.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="ppf-chart" role="img" aria-label="Production possibilities frontier with efficient, inefficient, and unattainable combinations"></div></div>
+    <div class="controls">
+      <div class="control"><label for="ppf-x">Maximum Good A output (units) <output id="ppf-x-out"></output></label><input id="ppf-x" type="range" min="40" max="100" value="80"></div>
+      <div class="control"><label for="ppf-y">Maximum Good B output (units) <output id="ppf-y-out"></output></label><input id="ppf-y" type="range" min="40" max="100" value="70"></div>
+      <div class="control"><label for="ppf-curvature">Resource specialization for Good A (%) <output id="ppf-curvature-out"></output></label><input id="ppf-curvature" type="range" min="0" max="100" step="5" value="25"></div>
+      <div class="readout" id="ppf-readout" aria-live="polite"></div>
+      <p class="parameter-guide">Maximum output sets each axis intercept. More resources suited to Good A make the trade-off steeper as Good A production expands, illustrating rising opportunity cost.</p>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<div class="sect1">
+<h2 id="government-intervention">2. Markets, Equilibrium, and Policy</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Demand</dt>
+<dd>
+<p>The relationship between the price of a good and the quantity buyers are willing and able to purchase, holding other influences constant. A demand curve usually slopes down: buyers tend to choose less when a good becomes more expensive.</p>
+</dd>
+<dt class="hdlist1">Supply</dt>
+<dd>
+<p>The relationship between the price of a good and the quantity sellers are willing and able to offer, holding other influences constant. A supply curve usually slopes up because higher prices make additional production worthwhile.</p>
+</dd>
+<dt class="hdlist1">Market equilibrium</dt>
+<dd>
+<p>The price and quantity at which quantity demanded equals quantity supplied. Unless something prevents adjustment, pressure from a shortage or surplus tends to move the market toward equilibrium.</p>
+</dd>
+<dt class="hdlist1">Shortage</dt>
+<dd>
+<p>A situation where quantity demanded exceeds quantity supplied at the current price. Buyers compete for the limited quantity, often putting upward pressure on price.</p>
+</dd>
+<dt class="hdlist1">Surplus (market)</dt>
+<dd>
+<p>A situation where quantity supplied exceeds quantity demanded at the current price. Sellers have unsold output, often putting downward pressure on price.</p>
+</dd>
+</dl>
+</div>
+<section class="graph-card" aria-labelledby="market-graph-title">
+  <h3 id="market-graph-title">Explore shortages and surpluses</h3>
+  <p class="graph-description">Move the market price above or below equilibrium. The distance between quantity demanded and quantity supplied is the shortage or surplus at that price.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="market-chart" role="img" aria-label="Market price line showing the quantity gap between supply and demand"></div></div>
+    <div class="controls">
+      <div class="control"><label for="market-price">Market price (USD per unit) <output id="market-price-out"></output></label><input id="market-price" type="range" min="10" max="90" value="40"></div>
+      <div class="control"><label for="market-supply">Price increase to supply 10 more units (USD) <output id="market-supply-out"></output></label><input id="market-supply" type="range" min="8" max="35" step="1" value="20"></div>
+      <div class="readout" id="market-readout" aria-live="polite"></div>
+      <p class="parameter-guide">A larger price increase means sellers supply fewer additional units in response to a given change in market price.</p>
+    </div>
+  </div>
+</section>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Consumer surplus</dt>
+<dd>
+<p>The difference between what buyers are willing to pay and what they actually pay, summed across units purchased. On a standard graph, it is the area below demand and above the market price.</p>
+</dd>
+<dt class="hdlist1">Producer surplus</dt>
+<dd>
+<p>The difference between the market price sellers receive and the minimum they would have accepted for each unit, summed across units sold. On a standard graph, it is the area above supply and below the market price.</p>
+</dd>
+<dt class="hdlist1">Consumer tax incidence</dt>
+<dd>
+<p>The share of a tax burden that buyers bear through a higher price paid. This is not necessarily equal to the legal party responsible for sending the tax to government.</p>
+</dd>
+<dt class="hdlist1">Producer tax incidence</dt>
+<dd>
+<p>The share of a tax burden sellers bear through a lower price received. The division of the burden depends on the relative price responsiveness (elasticities) of demand and supply.</p>
+</dd>
+<dt class="hdlist1">Tax revenue</dt>
+<dd>
+<p>Government revenue from a tax, usually the per-unit tax multiplied by the quantity sold after the tax. A tax can also reduce trade and create deadweight loss; tax revenue is not the same thing as either consumer or producer surplus.</p>
+</dd>
+<dt class="hdlist1">Quota</dt>
+<dd>
+<p>A legal limit on the quantity that may be produced, sold, or imported. If binding, a quota restricts quantity and can create a gap between the price buyers pay and the price sellers receive.</p>
+</dd>
+<dt class="hdlist1">Price ceiling</dt>
+<dd>
+<p>A legal maximum price. A binding ceiling is below the no-policy equilibrium price and tends to create a shortage.</p>
+</dd>
+<dt class="hdlist1">Price floor</dt>
+<dd>
+<p>A legal minimum price. A binding floor is above the no-policy equilibrium price and tends to create a surplus.</p>
+</dd>
+</dl>
+</div>
+<div class="sect2">
+<h3 id="international-trade">2.1. Trade Across Borders</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">International trade</dt>
+<dd>
+<p>Voluntary exchange across countries. Trade can benefit both sides when the agreed price lies between their opportunity costs of producing the traded goods.</p>
+</dd>
+<dt class="hdlist1">Tariff</dt>
+<dd>
+<p>A tax on imported goods. It typically raises the domestic price, reduces imports, and creates revenue for the government; it can also create losses from trades that no longer occur.</p>
+</dd>
+<dt class="hdlist1">Import equilibrium price</dt>
+<dd>
+<p>In a trading model, the world price at which a country&#8217;s import demand matches foreign export supply. At prices below the domestic no-trade equilibrium, domestic buyers may demand more than domestic sellers provide, and imports fill that gap.</p>
+</dd>
+</dl>
+</div>
+<section class="graph-card" aria-labelledby="surplus-graph-title">
+  <h3 id="surplus-graph-title">Explore equilibrium and market surplus</h3>
+  <p class="graph-description">The shaded areas show consumer and producer surplus in a competitive market with linear demand and supply. Change buyers’ willingness to pay or sellers’ minimum acceptable price to see equilibrium and the gains from trade respond.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="surplus-chart" role="img" aria-label="Supply and demand equilibrium with consumer and producer surplus shaded"></div></div>
+    <div class="controls">
+      <div class="control"><label for="cs-demand">Highest willingness to pay (USD per unit) <output id="cs-demand-out"></output></label><input id="cs-demand" type="range" min="60" max="120" value="100"></div>
+      <div class="control"><label for="cs-demand-slope">Price drop for 10 more units demanded (USD) <output id="cs-demand-slope-out"></output></label><input id="cs-demand-slope" type="range" min="6" max="24" step="1" value="14"></div>
+      <div class="control"><label for="cs-supply">Lowest price sellers accept (USD per unit) <output id="cs-supply-out"></output></label><input id="cs-supply" type="range" min="5" max="45" value="20"></div>
+      <div class="control"><label for="cs-supply-slope">Price increase to supply 10 more units (USD) <output id="cs-supply-slope-out"></output></label><input id="cs-supply-slope" type="range" min="4" max="14" step="1" value="7"></div>
+      <div class="readout" id="cs-readout" aria-live="polite"></div>
+      <p class="parameter-guide">The first two controls describe buyers’ willingness to pay; the next two describe sellers’ minimum acceptable prices. A larger price change per 10 units means quantity responds less to price.</p>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="price-elasticity">3. Elasticity and Total Revenue</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Elasticity</dt>
+<dd>
+<p>A measure of how strongly one variable responds, in percentage terms, to a change in another variable. Unlike slope, elasticity is unit-free and depends on the point on the curve.</p>
+</dd>
+<dt class="hdlist1">Price elasticity of demand</dt>
+<dd>
+<p>The percentage change in quantity demanded associated with a one-percent change in price, other things equal:</p>
+<div class="stemblock">
+<div class="content">
+\[E_d = \frac{\%\Delta Q_d}{\%\Delta P}\]
+</div>
+</div>
+<div class="paragraph">
+<p>It is usually negative because price and quantity demanded move in opposite directions; many textbooks discuss its absolute value:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[\lvert E_d \rvert\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Elastic demand</dt>
+<dd>
+<p>Demand where the absolute value of price elasticity is greater than one:</p>
+<div class="stemblock">
+<div class="content">
+\[\lvert E_d \rvert &gt; 1\]
+</div>
+</div>
+<div class="paragraph">
+<p>Quantity demanded changes proportionally more than price.</p>
+</div>
+</dd>
+<dt class="hdlist1">Unit elasticity (unit-elastic demand)</dt>
+<dd>
+<p>Demand where the absolute value of price elasticity equals one:</p>
+<div class="stemblock">
+<div class="content">
+\[\lvert E_d \rvert = 1\]
+</div>
+</div>
+<div class="paragraph">
+<p>Quantity demanded changes by the same percentage as price.</p>
+</div>
+</dd>
+<dt class="hdlist1">Inelastic demand</dt>
+<dd>
+<p>Demand where the absolute value of price elasticity is less than one:</p>
+<div class="stemblock">
+<div class="content">
+\[\lvert E_d \rvert &lt; 1\]
+</div>
+</div>
+<div class="paragraph">
+<p>Quantity demanded changes proportionally less than price.</p>
+</div>
+</dd>
+<dt class="hdlist1">Total revenue (TR)</dt>
+<dd>
+<p>The seller&#8217;s revenue from sales:</p>
+<div class="stemblock">
+<div class="content">
+\[TR = P \times Q\]
+</div>
+</div>
+<div class="paragraph">
+<p>It is not the same as profit, because costs have not yet been subtracted.</p>
+</div>
+</dd>
+<dt class="hdlist1">Total-revenue rule (total revenue law)</dt>
+<dd>
+<p>Along a demand curve, a price increase tends to reduce total revenue when demand is elastic, raise it when demand is inelastic, and leave it unchanged for a small change at a unit-elastic point. For large changes or nonlinear curves, compare the actual endpoints.</p>
+</dd>
+<dt class="hdlist1">Price elasticity of supply</dt>
+<dd>
+<p>The percentage change in quantity supplied associated with a one-percent change in price:</p>
+<div class="stemblock">
+<div class="content">
+\[E_s = \frac{\%\Delta Q_s}{\%\Delta P}\]
+</div>
+</div>
+<div class="paragraph">
+<p>Supply is more elastic when sellers can adjust output more readily.</p>
+</div>
+</dd>
+<dt class="hdlist1">Income elasticity of demand</dt>
+<dd>
+<p>The percentage change in quantity demanded associated with a one-percent change in consumer income:</p>
+<div class="stemblock">
+<div class="content">
+\[E_I = \frac{\%\Delta Q_d}{\%\Delta I}\]
+</div>
+</div>
+<div class="paragraph">
+<p>Positive values usually indicate a normal good; negative values usually indicate an inferior good.</p>
+</div>
+</dd>
+<dt class="hdlist1">Normal good</dt>
+<dd>
+<p>A good for which demand tends to rise as income rises, other things equal.</p>
+</dd>
+<dt class="hdlist1">Inferior good</dt>
+<dd>
+<p>A good for which demand tends to fall as income rises, other things equal. “Inferior” describes the income relationship, not product quality.</p>
+</dd>
+</dl>
+</div>
+<section class="graph-card" aria-labelledby="elastic-graph-title">
+  <h3 id="elastic-graph-title">Compare elastic, unit-elastic, and inelastic demand</h3>
+  <p class="graph-description">These three curves use constant elasticity so you can compare responsiveness and total revenue at selected price–quantity points. Curve steepness alone does not identify elasticity without considering the point and axis scales.</p>
+  <div class="elasticity-grid">
+    <section class="elasticity-panel" aria-labelledby="elastic-panel-title">
+      <h4 id="elastic-panel-title">Elastic demand</h4>
+      <div class="chart-canvas" id="elastic-chart" role="img" aria-label="Elastic demand curve and selected market point"></div>
+      <div class="control"><label for="elasticity-elastic">Elasticity magnitude <output id="elasticity-elastic-out"></output></label><input id="elasticity-elastic" type="range" min="1.1" max="3" step="0.1" value="2"></div>
+      <div class="control"><label for="elastic-q">Quantity purchased (units) <output id="elastic-q-out"></output></label><input id="elastic-q" type="range" min="40" max="80" value="50"></div>
+      <div class="readout" id="elastic-readout" aria-live="polite"></div>
+    </section>
+    <section class="elasticity-panel" aria-labelledby="unit-panel-title">
+      <h4 id="unit-panel-title">Unit-elastic demand</h4>
+      <div class="chart-canvas" id="unit-elastic-chart" role="img" aria-label="Unit-elastic demand curve with total revenue at selected quantity"></div>
+      <div class="control"><label for="unit-scale">Price at 50 units (USD per unit) <output id="unit-scale-out"></output></label><input id="unit-scale" type="range" min="70" max="130" value="100"></div>
+      <div class="control"><label for="unit-q">Quantity purchased (units) <output id="unit-q-out"></output></label><input id="unit-q" type="range" min="40" max="80" value="50"></div>
+      <div class="readout" id="unit-readout" aria-live="polite"></div>
+    </section>
+    <section class="elasticity-panel" aria-labelledby="inelastic-panel-title">
+      <h4 id="inelastic-panel-title">Inelastic demand</h4>
+      <div class="chart-canvas" id="inelastic-chart" role="img" aria-label="Inelastic demand curve and selected market point"></div>
+      <div class="control"><label for="elasticity-inelastic">Elasticity magnitude <output id="elasticity-inelastic-out"></output></label><input id="elasticity-inelastic" type="range" min="0.3" max="0.9" step="0.1" value="0.6"></div>
+      <div class="control"><label for="inelastic-q">Quantity purchased (units) <output id="inelastic-q-out"></output></label><input id="inelastic-q" type="range" min="40" max="80" value="50"></div>
+      <div class="readout" id="inelastic-readout" aria-live="polite"></div>
+    </section>
+  </div>
+</section>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_production_productivity_and_costs">4. Production, Productivity, and Costs</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Factors of production</dt>
+<dd>
+<p>Inputs used to produce goods and services: land and natural resources, labor, physical and human capital, and entrepreneurship.</p>
+</dd>
+<dt class="hdlist1">Short run</dt>
+<dd>
+<p>A period in which at least one input is fixed. The short run is defined by what can adjust, not by a set number of days or months.</p>
+</dd>
+<dt class="hdlist1">Long run</dt>
+<dd>
+<p>A planning period in which all inputs can be varied. Firms can change scale or enter and leave an industry.</p>
+</dd>
+<dt class="hdlist1">Total product of labor (TPL)</dt>
+<dd>
+<p>Total output produced with a given amount of labor and other specified inputs.</p>
+</dd>
+<dt class="hdlist1">Marginal product of labor (MPL)</dt>
+<dd>
+<p>The additional output produced by one more unit of labor, holding other inputs constant:</p>
+<div class="stemblock">
+<div class="content">
+\[MPL = \frac{\Delta TPL}{\Delta L}\]
+</div>
+</div>
+<div class="paragraph">
+<p>It is the slope of the total product curve.</p>
+</div>
+</dd>
+<dt class="hdlist1">Average product of labor (APL)</dt>
+<dd>
+<p>Output per unit of labor:</p>
+<div class="stemblock">
+<div class="content">
+\[APL = \frac{TPL}{L}\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Increasing marginal returns</dt>
+<dd>
+<p>A range where each added unit of labor contributes more output than the previous one, so MPL rises. This can occur when workers specialize while some inputs are fixed.</p>
+</dd>
+<dt class="hdlist1">Increasing returns to a variable input</dt>
+<dd>
+<p>Another name often used for increasing marginal returns. It is distinct from increasing returns to scale, which asks how output changes when all inputs rise together.</p>
+</dd>
+<dt class="hdlist1">Diminishing returns (diminishing marginal returns)</dt>
+<dd>
+<p>A range where each added unit of a variable input contributes less additional output, holding other inputs fixed. Diminishing marginal returns is a short-run production concept and does not by itself mean total output falls.</p>
+</dd>
+<dt class="hdlist1">Total product maximum</dt>
+<dd>
+<p>Total product is at a local maximum where marginal product reaches zero:</p>
+<div class="stemblock">
+<div class="content">
+\[MPL = 0\]
+</div>
+</div>
+<div class="paragraph">
+<p>Beyond that point, additional labor would reduce total output.</p>
+</div>
+</dd>
+<dt class="hdlist1">Short-run average total cost (Short-Run ATC, SRATC)</dt>
+<dd>
+<p>A firm&#8217;s average total cost for a particular set of fixed inputs or plant size.</p>
+</dd>
+<dt class="hdlist1">Long-run average total cost (Long-Run ATC, LRATC)</dt>
+<dd>
+<p>The lowest average cost the firm can attain at each output when it can choose all inputs and plant size.</p>
+</dd>
+<dt class="hdlist1">Average fixed cost (AFC)</dt>
+<dd>
+<p>Fixed cost per unit of output:</p>
+<div class="stemblock">
+<div class="content">
+\[AFC = \frac{FC}{Q}\]
+</div>
+</div>
+<div class="paragraph">
+<p>With fixed cost unchanged, AFC falls as output rises.</p>
+</div>
+</dd>
+<dt class="hdlist1">Average variable cost (AVC)</dt>
+<dd>
+<p>Variable cost per unit of output:</p>
+<div class="stemblock">
+<div class="content">
+\[AVC = \frac{VC}{Q}\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Average total cost (ATC)</dt>
+<dd>
+<p>Total cost per unit:</p>
+<div class="stemblock">
+<div class="content">
+\[ATC = \frac{TC}{Q} = \frac{FC + VC}{Q}\]
+</div>
+</div>
+<div class="paragraph">
+<p>Average total cost equals AFC plus AVC.</p>
+</div>
+</dd>
+<dt class="hdlist1">Marginal cost (MC)</dt>
+<dd>
+<p>Additional total cost from producing another unit:</p>
+<div class="stemblock">
+<div class="content">
+\[MC = \frac{\Delta TC}{\Delta Q}\]
+</div>
+</div>
+<div class="paragraph">
+<p>MC intersects AVC and ATC at their respective minimums when the curves are smooth and the minimum is interior.</p>
+</div>
+</dd>
+</dl>
+</div>
+<div id="long-run-and-short-run-decisions" class="dlist">
+<dl>
+<dt class="hdlist1">The shutdown rule</dt>
+<dd>
+<p>In the short run, a firm generally shuts down production if price is below minimum AVC: it cannot cover variable costs. It may continue operating at a loss when price covers AVC and contributes something toward fixed costs.</p>
+</dd>
+<dt class="hdlist1">Exit industry</dt>
+<dd>
+<p>In the standard long-run competitive model, firms leave when price remains below ATC and they incur economic losses.</p>
+</dd>
+<dt class="hdlist1">Enter industry</dt>
+<dd>
+<p>In the standard long-run competitive model, firms enter when price exceeds ATC and existing firms earn economic profit.</p>
+</dd>
+<dt class="hdlist1">Profit-maximizing output</dt>
+<dd>
+<p>A firm chooses output where marginal revenue equals marginal cost, provided producing is worthwhile and the condition identifies a maximum. For a competitive firm, price equals marginal revenue:</p>
+<div class="stemblock">
+<div class="content">
+\[MR = MC \qquad P = MR\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Profit</dt>
+<dd>
+<p>Economic profit is revenue minus both explicit monetary costs and implicit opportunity costs. In a simplified single-product model:</p>
+<div class="stemblock">
+<div class="content">
+\[\pi = (P - ATC)Q\]
+</div>
+</div>
+<div class="paragraph">
+<p>When price equals marginal revenue, the same expression is:</p>
+</div>
+<div class="stemblock">
+<div class="content">
+\[\pi = (MR - ATC)Q\]
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="sect2">
+<h3 id="product-function">4.1. The Product Function</h3>
+<div class="paragraph">
+<p>The product function relates inputs to output. Holding capital, land, and technology fixed helps isolate how changing labor affects TPL, MPL, and APL. As a useful average–marginal rule, MPL above APL pulls APL upward; MPL below APL pulls it downward.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="short-run-production-costs">4.2. Short-run Production Costs</h3>
+<div class="paragraph">
+<p>In the short run, fixed costs do not change with output, while variable costs do. MC pulls the average cost curves toward itself: when MC is below an average, that average falls; when MC is above it, that average rises.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="long-run-production-costs">4.3. Long-run Production Costs and Scale</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Economies of scale</dt>
+<dd>
+<p>A range where LRATC falls as output expands. Causes can include specialization, spreading fixed setup costs, and more efficient technology.</p>
+</dd>
+<dt class="hdlist1">Diseconomies of scale</dt>
+<dd>
+<p>A range where LRATC rises as output expands, perhaps because coordination or management becomes more difficult.</p>
+</dd>
+<dt class="hdlist1">Minimum efficient scale (MES)</dt>
+<dd>
+<p>The smallest output at which LRATC reaches its minimum:</p>
+<div class="stemblock">
+<div class="content">
+\[MES = \min\{Q : LRATC(Q) \text{ is minimized}\}\]
+</div>
+</div>
+<div class="paragraph">
+<p>If LRATC has a flat minimum, MES is the left edge of that minimum-cost range.</p>
+</div>
+</dd>
+</dl>
+</div>
+<section class="graph-card" aria-labelledby="scale-graph-title">
+  <h3 id="scale-graph-title">Explore scale economies and minimum efficient scale</h3>
+  <p class="graph-description">The left graph uses a stylized U-shaped long-run average cost curve. The right graph isolates how the location and level of minimum cost can vary. These curves illustrate possible shapes; they do not estimate a real firm's costs.</p>
+  <div class="graph-body scale-grid">
+    <div>
+      <h4>Economies and diseconomies of scale</h4>
+      <div class="chart"><div class="chart-canvas" id="diseconomies-chart" role="img" aria-label="Long-run average cost curve showing economies and diseconomies of scale"></div></div>
+      <div class="control"><label for="diseconomies-mes">Minimum-cost scale (MES) <output id="diseconomies-mes-out"></output></label><input id="diseconomies-mes" type="range" min="25" max="70" value="42"></div>
+      <div class="control"><label for="diseconomies-strength">Average-cost increase 10 units above MES (USD per unit) <output id="diseconomies-strength-out"></output></label><input id="diseconomies-strength" type="range" min="0.2" max="1.0" step="0.1" value="0.6"></div>
+      <div class="readout" id="diseconomies-readout" aria-live="polite"></div>
+    </div>
+    <div>
+      <h4>Minimum efficient scale</h4>
+      <div class="chart"><div class="chart-canvas" id="mes-chart" role="img" aria-label="Long-run average total cost curve with minimum efficient scale marked"></div></div>
+      <div class="control"><label for="mes-quantity">Output at minimum average cost (units) <output id="mes-quantity-out"></output></label><input id="mes-quantity" type="range" min="25" max="75" value="50"></div>
+      <div class="control"><label for="mes-floor">Minimum average cost (USD per unit) <output id="mes-floor-out"></output></label><input id="mes-floor" type="range" min="20" max="50" value="30"></div>
+      <div class="readout" id="mes-readout" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_firms_market_structure_and_profit">5. Firms, Market Structure, and Profit</h2>
+<div class="sectionbody">
+<div id="types-of-profit" class="dlist">
+<dl>
+<dt class="hdlist1">Accounting profit</dt>
+<dd>
+<p>Total revenue minus explicit costs such as wages, rent, and materials paid for in money. It does not subtract the owner&#8217;s opportunity costs.</p>
+</dd>
+<dt class="hdlist1">Economic profit</dt>
+<dd>
+<p>Total revenue minus explicit and implicit costs, including the value of the next-best use of the owner&#8217;s time and resources.</p>
+</dd>
+<dt class="hdlist1">Normal economic profit</dt>
+<dd>
+<p>Zero economic profit: revenue covers both explicit costs and the opportunity costs of resources. This is not zero accounting profit.</p>
+</dd>
+<dt class="hdlist1">Entry and exit</dt>
+<dd>
+<p>In a competitive model, positive economic profit (often shown as price above ATC) encourages entry; persistent economic losses (price below ATC) encourage exit. These responses tend to move long-run economic profit toward zero, which still allows a normal return to resources.</p>
+</dd>
+<dt class="hdlist1">Perfect competition</dt>
+<dd>
+<p>A model with many small firms selling a standardized product and free entry and exit. An individual firm takes the market price as given; the model is a benchmark, not a description of every real market.</p>
+</dd>
+<dt class="hdlist1">Productive efficiency</dt>
+<dd>
+<p>Producing at the minimum point of ATC. In the standard long-run perfect-competition model, entry and exit lead firms toward this outcome.</p>
+</dd>
+<dt class="hdlist1">Allocative efficiency</dt>
+<dd>
+<p>Producing the quantity where marginal benefit to society equals marginal cost to society. In a competitive market with no externalities or other market failures, this corresponds to price equaling marginal cost.</p>
+</dd>
+<dt class="hdlist1">Long-run equilibrium</dt>
+<dd>
+<p>In the standard competitive model, firms have no incentive to enter or exit; economic profit is zero and firms produce at minimum LRATC.</p>
+</dd>
+<dt class="hdlist1">Constant cost industry</dt>
+<dd>
+<p>An industry whose long-run supply is horizontal in the textbook model because expansion does not change input prices or firms' costs.</p>
+</dd>
+<dt class="hdlist1">Increasing cost industry</dt>
+<dd>
+<p>An industry whose long-run supply slopes upward because industry expansion raises input costs or otherwise raises firms' costs.</p>
+</dd>
+<dt class="hdlist1">Decreasing cost industry</dt>
+<dd>
+<p>An industry whose long-run supply slopes downward because expansion lowers firms' costs, for example through external economies.</p>
+</dd>
+<dt class="hdlist1">Fragmented market</dt>
+<dd>
+<p>A market with many firms, each accounting for a small share of total sales or production.</p>
+</dd>
+<dt class="hdlist1">Concentrated market</dt>
+<dd>
+<p>A market where a small number of firms account for a large share of sales or production. Concentration alone does not prove firms exercise market power.</p>
+</dd>
+<dt class="hdlist1">Imperfect competition</dt>
+<dd>
+<p>Market settings in which firms face downward-sloping demand or strategic constraints, so they may influence price. The label covers several different market structures.</p>
+</dd>
+<dt class="hdlist1">Monopoly</dt>
+<dd>
+<p>A market with one seller and substantial barriers to entry. A single-price monopolist chooses output where marginal revenue equals marginal cost, then charges the price buyers will pay for that output:</p>
+<div class="stemblock">
+<div class="content">
+\[MR = MC\]
+</div>
+</div>
+<div class="paragraph">
+<p>Typically, price exceeds marginal revenue and marginal cost.</p>
+</div>
+</dd>
+<dt class="hdlist1">Marginal revenue (MR)</dt>
+<dd>
+<p>The additional revenue from selling one more unit. For a competitive firm, MR equals market price; for a firm facing downward-sloping demand, selling more may require lowering price, so MR is below price.</p>
+</dd>
+<dt class="hdlist1">Natural monopoly</dt>
+<dd>
+<p>A market where one firm can supply the market at lower average cost than multiple firms, often because LRATC continues to fall over the relevant range. High fixed costs are common, but the defining feature is the cost structure, not simply firm size.</p>
+</dd>
+<dt class="hdlist1">Single-price monopoly</dt>
+<dd>
+<p>A monopolist that charges the same price to all buyers. Compared with the efficient quantity under standard assumptions, it typically restricts output and creates deadweight loss.</p>
+</dd>
+<dt class="hdlist1">Price discriminating monopoly (price discrimination)</dt>
+<dd>
+<p>Charging different prices to different buyers for the same good when price differences are not explained by cost differences. It requires market power and a way to limit resale; it is not exclusive to monopolies. With perfect information and no externalities, ideal first-degree discrimination can reach the efficient quantity while the firm captures the surplus.</p>
+</dd>
+<dt class="hdlist1">Lump sum tax</dt>
+<dd>
+<p>A fixed tax that does not vary with output. For a firm it raises fixed cost and lowers profit, but does not change marginal cost; in the standard model it therefore does not change the profit-maximizing output.</p>
+</dd>
+<dt class="hdlist1">Oligopoly</dt>
+<dd>
+<p>A market dominated by a few firms whose decisions are interdependent. Each firm&#8217;s best choice can depend on how rivals respond.</p>
+</dd>
+<dt class="hdlist1">Monopolistic competition</dt>
+<dd>
+<p>A market with many sellers offering differentiated products and relatively open entry. In standard long-run models, entry erodes economic profit, while product differentiation can leave firms with excess capacity.</p>
+</dd>
+<dt class="hdlist1">Productive inefficient (productive inefficiency) in monopolistic competition</dt>
+<dd>
+<p>In the textbook long-run model, a firm produces below the output that minimizes ATC. This is called excess capacity; it does not necessarily mean the firm could expand without affecting demand or costs.</p>
+</dd>
+<dt class="hdlist1">Monopsony</dt>
+<dd>
+<p>A market with one major buyer. A monopsonist may influence the price it pays for an input.</p>
+</dd>
+<dt class="hdlist1">Oligopsony</dt>
+<dd>
+<p>A market in which a small number of buyers account for most purchases.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_strategic_behavior">6. Strategic Behavior</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Dominant strategy</dt>
+<dd>
+<p>A strategy that gives a player a better outcome than its alternatives no matter what the other players choose.</p>
+</dd>
+<dt class="hdlist1">Nash equilibrium</dt>
+<dd>
+<p>A set of strategies where no player can improve their outcome by changing strategy alone, given the other players' choices.</p>
+</dd>
+<dt class="hdlist1">Pareto improvement</dt>
+<dd>
+<p>A change that makes at least one person better off without making anyone else worse off.</p>
+</dd>
+<dt class="hdlist1">Pareto optimality</dt>
+<dd>
+<p>A situation where no further Pareto improvement is possible. An outcome can be Pareto optimal yet unequal.</p>
+</dd>
+<dt class="hdlist1">Cartel</dt>
+<dd>
+<p>An agreement among firms to coordinate output or prices instead of competing. Each member may have an incentive to secretly expand output, which makes cartels difficult to sustain.</p>
+</dd>
+</dl>
+</div>
+<div class="sect2">
+<h3 id="game-theory-of-cartels">6.1. Game Theory of Cartels</h3>
+<div class="paragraph">
+<p>Game theory studies choices where each participant&#8217;s outcome depends on what others do. A cartel may raise joint profit by restricting output, but each firm can gain individually by cheating; a Nash equilibrium describes stable choices, not necessarily the best outcome for society.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="factor-markets">7. Labor and Factor Markets</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Wage rate (W)</dt>
+<dd>
+<p>The price paid for a unit of labor, such as an hour of work.</p>
+</dd>
+<dt class="hdlist1">Total factor cost (TFC)</dt>
+<dd>
+<p>The total cost of inputs used by a firm. Labor cost in a simple competitive labor market is:</p>
+<div class="stemblock">
+<div class="content">
+\[TFC_L = W \times Q_L\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Marginal factor cost (MFC)</dt>
+<dd>
+<p>The change in total factor cost from hiring one more unit of an input:</p>
+<div class="stemblock">
+<div class="content">
+\[MFC_L = \frac{\Delta TFC_L}{\Delta Q_L}\]
+</div>
+</div>
+<div class="paragraph">
+<p>For a wage-taking firm, MFC equals the wage. A monopsonist may face MFC above the wage because attracting more workers requires raising pay.</p>
+</div>
+</dd>
+<dt class="hdlist1">Marginal revenue product of labor (MRPL)</dt>
+<dd>
+<p>The extra revenue generated by one more unit of labor. In a competitive output market:</p>
+<div class="stemblock">
+<div class="content">
+\[MRP_L = P \times MP_L\]
+</div>
+</div>
+<div class="paragraph">
+<p>More generally, it is marginal revenue times marginal product.</p>
+</div>
+</dd>
+<dt class="hdlist1">Quantity of labor demanded by a firm (Q labor demanded by a firm)</dt>
+<dd>
+<p>A profit-maximizing firm hires labor up to the point where MRPL equals MFC. With competitive labor supply to the firm:</p>
+<div class="stemblock">
+<div class="content">
+\[MRP_L = W\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Labor supply curve</dt>
+<dd>
+<p>The relationship between the wage and the amount of labor people are willing to provide, reflecting choices between paid work and other uses of time.</p>
+</dd>
+<dt class="hdlist1">Labor demand curve</dt>
+<dd>
+<p>The horizontal sum of individual firms' labor-demand schedules. It is derived from firms' demand for workers based on the value of their marginal product.</p>
+</dd>
+<dt class="hdlist1">Changes in factor demand</dt>
+<dd>
+<p>Demand for labor can shift when the output price, demand for the firm&#8217;s product, worker productivity, or prices of complementary inputs change. For example, higher demand for a product may raise its marginal revenue and therefore MRPL.</p>
+</dd>
+<dt class="hdlist1">Changes in factor supply</dt>
+<dd>
+<p>Labor supply can shift with migration, demographics, preferences, education, and other changes in workers' available time or skills. More immigration can increase the available labor supply, all else equal.</p>
+</dd>
+<dt class="hdlist1">Minimize costs and maximize profits in competitive factor markets</dt>
+<dd>
+<p>When choosing multiple inputs, a firm can minimize the cost of a target output by equalizing marginal product per dollar across inputs:</p>
+<div class="stemblock">
+<div class="content">
+\[\frac{MP_L}{W} = \frac{MP_K}{R}\]
+</div>
+</div>
+<div class="paragraph">
+<p>Here R is the rental price of capital; the rule depends on production and market assumptions.</p>
+</div>
+</dd>
+<dt class="hdlist1">Competitive wage</dt>
+<dd>
+<p>The wage that clears a competitive labor market, where labor supplied equals labor demanded.</p>
+</dd>
+<dt class="hdlist1">Quantity of labor in a monopsony</dt>
+<dd>
+<p>A monopsonist hires labor where marginal revenue product equals marginal factor cost:</p>
+<div class="stemblock">
+<div class="content">
+\[MRP_L = MFC_L\]
+</div>
+</div>
+<div class="paragraph">
+<p>Because marginal factor cost is above the supply curve&#8217;s wage, employment is typically below the competitive outcome in the basic model.</p>
+</div>
+</dd>
+<dt class="hdlist1">Price of labor in a monopsony</dt>
+<dd>
+<p>After choosing employment where marginal revenue product equals marginal factor cost, the monopsonist pays the wage shown by the labor-supply curve at that quantity:</p>
+<div class="stemblock">
+<div class="content">
+\[MRP_L = MFC_L\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Minimum wage in a monopsony</dt>
+<dd>
+<p>A minimum wage set at an appropriate level can raise wages and employment in the basic monopsony model by flattening the firm&#8217;s marginal hiring cost over part of the labor supply. The result depends on the wage level and model assumptions; it is not a universal rule.</p>
+</dd>
+</dl>
+</div>
+<section class="graph-card" aria-labelledby="mrpl-graph-title">
+  <h3 id="mrpl-graph-title">Explore a firm's labor demand</h3>
+  <p class="graph-description">MRPL equals output price times marginal product in this competitive-output example. The firm hires to the point where MRPL meets the wage; the model assumes the firm takes the wage as given.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="mrpl-chart" role="img" aria-label="Marginal revenue product of labor and wage hiring threshold"></div></div>
+    <div class="controls">
+      <div class="control"><label for="mrpl-productivity">Output added by the first worker (units per hour) <output id="mrpl-productivity-out"></output></label><input id="mrpl-productivity" type="range" min="5" max="20" value="12"></div>
+      <div class="control"><label for="mrpl-price">Output price (USD per unit) <output id="mrpl-price-out"></output></label><input id="mrpl-price" type="range" min="1" max="5" step="0.1" value="3"></div>
+      <div class="control"><label for="mrpl-wage">Hourly wage (USD per hour) <output id="mrpl-wage-out"></output></label><input id="mrpl-wage" type="range" min="5" max="50" value="25"></div>
+      <div class="readout" id="mrpl-readout" aria-live="polite"></div>
+      <p class="parameter-guide">Productivity and output price shift labor demand; a higher wage lowers the labor demanded. If the wage exceeds MRPL for every worker, this firm hires none.</p>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_externalities_social_efficiency_and_public_goods">8. Externalities, Social Efficiency, and Public Goods</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Marginal private benefit (MPB)</dt>
+<dd>
+<p>The additional benefit received by the person making a choice.</p>
+</dd>
+<dt class="hdlist1">Marginal social benefit (MSB)</dt>
+<dd>
+<p>The additional benefit to everyone affected by a choice, including people outside the transaction. It equals private benefit plus any external benefit.</p>
+</dd>
+<dt class="hdlist1">Marginal private cost (MPC)</dt>
+<dd>
+<p>The additional cost paid by the person or firm making a choice.</p>
+</dd>
+<dt class="hdlist1">Marginal social cost (MSC)</dt>
+<dd>
+<p>The additional cost to everyone affected by a choice, including external costs not paid by the buyer or seller.</p>
+</dd>
+<dt class="hdlist1">Externality</dt>
+<dd>
+<p>A cost or benefit of an activity that falls on someone who is not part of the transaction. It can cause private decisions to differ from socially efficient choices.</p>
+</dd>
+<dt class="hdlist1">Socially efficient outcome</dt>
+<dd>
+<p>The quantity where marginal social benefit equals marginal social cost:</p>
+<div class="stemblock">
+<div class="content">
+\[MSB = MSC\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Externalities &amp; deadweight loss (externalities and deadweight loss)</dt>
+<dd>
+<p>Deadweight loss is the lost gains from trade when quantity differs from the efficient quantity. With an externality, compare the private-market quantity with the socially efficient quantity:</p>
+<div class="stemblock">
+<div class="content">
+\[MSB = MSC\]
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Positive externality</dt>
+<dd>
+<p>An external benefit, so MSB exceeds MPB. A subsidy can encourage more of the activity; the appropriate subsidy depends on the marginal external benefit at the efficient quantity.</p>
+</dd>
+<dt class="hdlist1">Negative externality</dt>
+<dd>
+<p>An external cost, so MSC exceeds MPC. A tax can discourage the activity; the efficient per-unit tax in the basic model equals marginal external cost at the efficient quantity.</p>
+</dd>
+<dt class="hdlist1">Rival good</dt>
+<dd>
+<p>A good whose use by one person reduces the amount available for others.</p>
+</dd>
+<dt class="hdlist1">Excludable good</dt>
+<dd>
+<p>A good where access can be limited to people who pay or otherwise qualify.</p>
+</dd>
+<dt class="hdlist1">Private good</dt>
+<dd>
+<p>A good that is both rival and excludable.</p>
+</dd>
+<dt class="hdlist1">Public good</dt>
+<dd>
+<p>A good that is both non-rival and non-excludable. Because people may benefit without paying, private markets can undersupply it (the free-rider problem).</p>
+</dd>
+<dt class="hdlist1">Common resource/good</dt>
+<dd>
+<p>A rival but non-excludable resource. Uncoordinated use can lead to overuse, known as the tragedy of the commons.</p>
+</dd>
+<dt class="hdlist1">Artificially scarce good</dt>
+<dd>
+<p>A non-rival good made excludable, often through access controls or intellectual-property rights.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_inequality">9. Inequality</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Lorenz curve</dt>
+<dd>
+<p>A graph comparing the cumulative share of a population (x-axis, from poorest to richest) with its cumulative share of income or wealth (y-axis). Greater distance from the 45-degree equality line indicates more inequality.</p>
+</dd>
+<dt class="hdlist1">Gini coefficient</dt>
+<dd>
+<p>A summary measure of inequality between 0 and 1 (or 0 and 100). Zero represents perfect equality and one represents maximal inequality in the idealized measure. It summarizes a distribution but does not show where in the distribution inequality occurs.</p>
+</dd>
+</dl>
+</div>
+<section class="graph-card" aria-labelledby="lorenz-graph-title">
+  <h3 id="lorenz-graph-title">Explore the Lorenz curve and Gini coefficient</h3>
+  <p class="graph-description">Compare the modeled income distribution with perfect equality. Increase the inequality parameter to bend the Lorenz curve farther from the equality line and raise the Gini coefficient.</p>
+  <div class="graph-body">
+    <div class="chart"><div class="chart-canvas" id="lorenz-chart" role="img" aria-label="Lorenz curve compared with the line of perfect equality"></div></div>
+    <div class="controls">
+      <div class="control"><label for="lorenz-inequality">Inequality parameter <output id="lorenz-inequality-out"></output></label><input id="lorenz-inequality" type="range" min="1" max="5" step="0.1" value="2.5"></div>
+      <div class="readout" id="lorenz-readout" aria-live="polite"></div>
+      <p class="parameter-guide">This illustrative model uses a simple curve: cumulative income share = (cumulative population share)<sup>parameter</sup>. A parameter of 1 is perfect equality; larger values represent greater inequality. The Gini coefficient is calculated from the area between the displayed curve and equality line; it is not an estimate for a real population.</p>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_macroeconomics">10. Macroeconomics</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section is reserved for macroeconomics concepts. The current notes do not yet define macroeconomic terms.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interactive_models_assumptions_and_limits">11. Interactive Models: Assumptions and Limits</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The graphs use deliberately simple curves so one relationship can be changed at a time. Their numerical scales are illustrative rather than estimates. A model&#8217;s result follows from its assumptions; real outcomes may also depend on institutions, expectations, market power, adjustment costs, and other factors not shown here.</p>
+</div>
+<script src="assets/graphs.js"></script>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2026-12-29 21:51:16 UTC
+</div>
+</div>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+})
+MathJax.Hub.Register.StartupHook("AsciiMath Jax Ready", function () {
+  MathJax.InputJax.AsciiMath.postfilterHooks.Add(function (data, node) {
+    if ((node = data.script.parentNode) && (node = node.parentNode) && node.classList.contains("stemblock")) {
+      data.math.root.display = "block"
+    }
+    return data
+  })
+})
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+</body>
+</html>
