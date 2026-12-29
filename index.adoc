@@ -3,10 +3,11 @@
 :toc: left
 :toclevels: 2
 :sectnums:
+:stylesdir: assets
+:stylesheet: graphs.css
+:favicon: assets/favicon.svg
 
 ++++
-<link rel="stylesheet" href="assets/graphs.css">
-<link rel="icon" href="data:,">
 <div class="guide-intro">
 <p>This guide moves from individual choices to markets, firms, factor markets, and social outcomes. Each concept is defined in plain language; equations show how economists summarize the idea. Interactive models sit beside the concepts they illustrate. They are simplified teaching models, not forecasts.</p>
 <p><strong>Suggested route:</strong> choice and scarcity → markets → elasticity → production and costs → firms and strategy → labor markets → social outcomes.</p>
